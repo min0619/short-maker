@@ -1,0 +1,10 @@
+﻿venv/
+__pycahche__/
+*.pyc
+*.pyo
+*.pyd
+*.mp4
+*.webm
+*.mp3
+*.wav
+.env
