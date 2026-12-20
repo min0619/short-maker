@@ -28,6 +28,23 @@ from playwright.sync_api import sync_playwright
 
 from gen_audio import find_ffmpeg_binary, generate_audio_and_resolve
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+SOURCES_DIR = PROJECT_ROOT / "sources"
+
+
+def _resolve_source_path(source_ref: str | None) -> Path | None:
+    """Resolve episode.source relative to project root or sources/ directory."""
+    if not source_ref:
+        return None
+    p = Path(source_ref)
+    if p.is_absolute():
+        return p
+    if (PROJECT_ROOT / p).is_file():
+        return PROJECT_ROOT / p
+    if (SOURCES_DIR / p.name).is_file():
+        return SOURCES_DIR / p.name
+    return SOURCES_DIR / p.name
+
 
 def _pick_preview_frames(
     resolved: dict[str, Any], fps: int, total_frames: int
@@ -126,6 +143,15 @@ def build_video(
         )
 
         ep = resolved["episode"]
+        source_ref = ep.get("source")
+        resolved_source = _resolve_source_path(source_ref)
+        if resolved_source is not None:
+            if resolved_source.is_file():
+                print(f"[build] Source material: {resolved_source}")
+            else:
+                print(
+                    f"[build] WARN: episode.source '{source_ref}' not found under {SOURCES_DIR}"
+                )
         width = int(ep["canvas"]["w"])
         height = int(ep["canvas"]["h"])
         fps = int(ep.get("fps", 60))

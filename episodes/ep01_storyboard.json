@@ -5,7 +5,7 @@
     "series": "임베디드 리눅스 40초 입문",
     "title": "리눅스 커널이 도대체 뭐야? 아두이노 vs 라즈베리파이",
     "topic": "리눅스 커널이 도대체 뭐야? 아두이노(베어메탈)랑 라즈베리파이(리눅스)는 뭐가 다를까?",
-    "source": "Embedded_Linux_W01_L01.html",
+    "source": "sources/Embedded_Linux_W01_L01.html",
     "duration": 39.5,
     "fps": 60,
     "canvas": { "w": 1080, "h": 1920 },

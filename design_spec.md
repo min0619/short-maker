@@ -78,7 +78,7 @@ y=1920  └───────────────────────
 
 ### 2.1 컬러 (원본 HTML 계승값 + 출처)
 
-| 토큰 | HEX | 원본 출처 (`Embedded_Linux_W01_L01.html`) | 숏폼 용도 |
+| 토큰 | HEX | 원본 출처 (`sources/Embedded_Linux_W01_L01.html`) | 숏폼 용도 |
 |---|---|---|---|
 | `--bg` | `#101214` | `:root --bg` | 캔버스 베이스, 자막 밴드 |
 | `--grid-bg` | `#121619` | `.gridbg background-color` | 도트 그리드 바탕 |
