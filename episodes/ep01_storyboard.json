@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "episode": {
+    "id": "ep01",
+    "series": "임베디드 리눅스 40초 입문",
+    "title": "리눅스 커널이 도대체 뭐야? 아두이노 vs 라즈베리파이",
+    "topic": "리눅스 커널이 도대체 뭐야? 아두이노(베어메탈)랑 라즈베리파이(리눅스)는 뭐가 다를까?",
+    "source": "Embedded_Linux_W01_L01.html",
+    "duration": 39.5,
+    "fps": 60,
+    "canvas": { "w": 1080, "h": 1920 },
+    "theme": "dark-mint",
+    "show_progress": true
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "ko-KR-InJoonNeural",
+    "rate": "+15%",
+    "pitch": "+0Hz"
+  },
+  "timing": { "mode": "estimated" },
+  "scenes": [
+    {
+      "id": "s01",
+      "phase": "hook",
+      "start": 0.0,
+      "end": 5.0,
+      "eyebrow": "EP01 · HOOK",
+      "headline": { "text": "뭐가 다를까?", "accent": ["다를까"] },
+      "component": {
+        "type": "hook_card",
+        "variant": "pair",
+        "badge": { "text": "VS", "tone": "accent", "at": { "line": 0, "word": 2 } },
+        "items": [
+          { "label": "아두이노", "sub": "BARE-METAL", "icon": "mcu", "at": { "line": 0, "word": 0 } },
+          { "label": "라즈베리파이", "sub": "LINUX", "icon": "board", "at": { "line": 0, "word": 1 } }
+        ]
+      },
+      "chips": [
+        { "text": "40초 정리", "tone": "default", "at": 0.5 },
+        { "text": "커널", "tone": "accent", "at": { "line": 1, "word": 3 } }
+      ],
+      "narration": [
+        { "id": "s01n1", "text": "아두이노랑 라즈베리파이, 뭐가 다를까요?", "start": 0.2, "end": 2.65 },
+        { "id": "s01n2", "text": "차이는 딱 하나, 커널이에요.", "start": 2.9, "end": 4.6, "emphasis": [3] }
+      ],
+      "director_note": "t=0 프레임이 썸네일. 두 보드 타일이 좌우에서 밀려 들어오고 '뭐가'에서 VS 배지가 팝. '커널이에요'에서 민트 칩 '커널'이 터지며 정답 예고."
+    },
+    {
+      "id": "s02",
+      "phase": "myth",
+      "start": 5.0,
+      "end": 12.5,
+      "eyebrow": "EP01 · MYTH",
+      "headline": { "text": "흔한 오해", "accent": [] },
+      "component": {
+        "type": "hook_card",
+        "variant": "single",
+        "badge": { "text": "MYTH", "tone": "warn", "at": 0.2 },
+        "keyword": { "text": "성능 차이", "at": { "line": 0, "word": 1 } },
+        "strike": { "at": { "line": 2, "word": 0 } },
+        "reveal": { "text": "구조 차이", "icon": "check", "at": { "line": 2, "word": 3 } }
+      },
+      "chips": [
+        { "text": "CPU 속도", "tone": "default", "at": { "line": 0, "word": 1 }, "strike_at": { "line": 2, "word": 0 } },
+        { "text": "메모리 크기", "tone": "default", "at": { "line": 1, "word": 2 }, "strike_at": { "line": 2, "word": 0 } }
+      ],
+      "narration": [
+        { "id": "s02n1", "text": "흔히 성능 차이라고들 생각하죠.", "start": 0.2, "end": 2.1 },
+        { "id": "s02n2", "text": "라즈베리파이가 훨씬 빠르니까요.", "start": 2.35, "end": 4.35 },
+        { "id": "s02n3", "text": "그런데 진짜 차이는 구조에 있어요.", "start": 4.75, "end": 6.75, "emphasis": [3] }
+      ],
+      "director_note": "'그런데'에서 키워드와 칩 두 개에 동시에 취소선. 0.4초 정적 후 '구조에'에서 민트 리빌 '구조 차이'. 이 씬의 민트는 리빌 하나뿐."
+    },
+    {
+      "id": "s03",
+      "phase": "core",
+      "start": 12.5,
+      "end": 17.8,
+      "eyebrow": "EP01 · LINUX STACK",
+      "headline": { "text": "커널 = 관리자", "accent": ["커널"] },
+      "component": {
+        "type": "stack_diagram",
+        "mode": "linux",
+        "layers": [
+          { "key": "app", "label": "앱", "sub": "USER SPACE", "icon": "app", "state": "present" },
+          { "key": "kernel", "label": "커널", "sub": "KERNEL", "icon": "kernel", "state": "present" },
+          { "key": "hw", "label": "하드웨어", "sub": "HARDWARE", "icon": "hardware", "state": "present" }
+        ],
+        "focus": [
+          { "layer": "kernel", "at": { "line": 0, "word": 3 } }
+        ],
+        "link": "through"
+      },
+      "chips": [
+        { "text": "CPU", "tone": "default", "at": { "line": 1, "word": 0 } },
+        { "text": "메모리", "tone": "default", "at": { "line": 1, "word": 1 } },
+        { "text": "장치", "tone": "default", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        { "id": "s03n1", "text": "커널은 앱과 하드웨어 사이 관리자예요.", "start": 0.2, "end": 2.5, "emphasis": [0] },
+        { "id": "s03n2", "text": "CPU랑 메모리, 장치를 관리하죠.", "tts": "씨피유랑 메모리, 장치를 관리하죠.", "start": 2.75, "end": 4.65 }
+      ],
+      "director_note": "하드웨어→커널→앱 순으로 층이 쌓인 뒤, '사이'에서 가운데 커널 층만 민트 점등·확대. 관리 대상 3개는 칩으로만 표시(카드 안 문장 금지)."
+    },
+    {
+      "id": "s04",
+      "phase": "core",
+      "start": 17.8,
+      "end": 22.3,
+      "eyebrow": "EP01 · BARE-METAL",
+      "headline": { "text": "관리자 없음", "accent": ["없음"] },
+      "component": {
+        "type": "stack_diagram",
+        "mode": "baremetal",
+        "layers": [
+          { "key": "app", "label": "내 코드", "sub": "FIRMWARE", "icon": "code", "state": "present" },
+          { "key": "kernel", "label": "커널 없음", "sub": "NO KERNEL", "icon": "x", "state": "absent" },
+          { "key": "hw", "label": "하드웨어", "sub": "MCU", "icon": "mcu", "state": "present" }
+        ],
+        "focus": [
+          { "layer": "kernel", "at": { "line": 0, "word": 2 } },
+          { "layer": "app", "at": { "line": 1, "word": 1 } }
+        ],
+        "link": "bypass",
+        "bypass_at": { "line": 1, "word": 3 }
+      },
+      "chips": [
+        { "text": "펌웨어", "tone": "default", "at": { "line": 1, "word": 1 } },
+        { "text": "직접 제어", "tone": "accent", "at": { "line": 1, "word": 3 } }
+      ],
+      "narration": [
+        { "id": "s04n1", "text": "아두이노엔 이 관리자가 없어요.", "start": 0.2, "end": 2.1 },
+        { "id": "s04n2", "text": "내 코드가 칩을 직접 움직이죠.", "start": 2.35, "end": 4.05, "emphasis": [3] }
+      ],
+      "director_note": "직전 씬과 같은 스택 실루엣에서 커널 층만 점선 빈칸으로 바뀌어 '없음'이 한눈에 보이게. '직접'에서 우측 우회 화살표가 내 코드→하드웨어로 그려짐."
+    },
+    {
+      "id": "s05",
+      "phase": "core",
+      "start": 22.3,
+      "end": 27.4,
+      "eyebrow": "EP01 · COMPARE",
+      "headline": { "text": "앱이 여러 개", "accent": ["여러 개"] },
+      "component": {
+        "type": "versus_card",
+        "left": { "title": "아두이노", "tag": "BARE-METAL", "icon": "mcu" },
+        "right": { "title": "라즈베리파이", "tag": "LINUX", "icon": "board" },
+        "rows": [
+          { "label": "프로그램", "left": "1개", "right": "여러 개", "accent": "none", "at": { "line": 0, "word": 2 } },
+          { "label": "하드웨어", "left": "직접", "right": "커널 경유", "accent": "right", "at": { "line": 1, "word": 1 } }
+        ]
+      },
+      "chips": [
+        { "text": "동시 실행", "tone": "default", "at": { "line": 0, "word": 3 } },
+        { "text": "교통정리", "tone": "default", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        { "id": "s05n1", "text": "라즈베리파이는 여러 앱이 동시에 돌죠.", "start": 0.2, "end": 2.5 },
+        { "id": "s05n2", "text": "그래서 커널이 교통정리를 해요.", "start": 2.75, "end": 4.65, "emphasis": [1] }
+      ],
+      "director_note": "행마다 키워드 하나씩만 대조. 두 번째 행의 '커널 경유' 셀만 민트 점등으로 마무리."
+    },
+    {
+      "id": "s06",
+      "phase": "core",
+      "start": 27.4,
+      "end": 32.2,
+      "eyebrow": "EP01 · LED FLOW",
+      "headline": { "text": "LED 켜는 길", "accent": ["LED"] },
+      "component": {
+        "type": "flow_card",
+        "orientation": "vertical",
+        "steps": [
+          { "label": "앱 요청", "sub": "REQUEST", "icon": "app", "at": { "line": 0, "word": 4 } },
+          { "label": "커널 검사", "sub": "CHECK", "icon": "kernel", "at": { "line": 1, "word": 1 } },
+          { "label": "LED 켜짐", "sub": "ACTION", "icon": "led", "at": { "line": 1, "word": 3 } }
+        ]
+      },
+      "chips": [
+        { "text": "권한 확인", "tone": "default", "at": { "line": 1, "word": 1 } },
+        { "text": "대신 실행", "tone": "accent", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        { "id": "s06n1", "text": "LED 하나도 커널에 먼저 부탁해요.", "tts": "엘이디 하나도 커널에 먼저 부탁해요.", "start": 0.2, "end": 2.3 },
+        { "id": "s06n2", "text": "커널이 확인하고 대신 켜 주죠.", "start": 2.55, "end": 4.25 }
+      ],
+      "director_note": "세로 3단 흐름. '부탁해요'에서 앱 요청 점등 → 패킷이 내려가며 '확인하고'에서 커널 검사 → '켜'에서 LED 켜짐 + 글로우 펄스."
+    },
+    {
+      "id": "s07",
+      "phase": "summary",
+      "start": 32.2,
+      "end": 39.5,
+      "eyebrow": "EP01 · SUMMARY",
+      "headline": { "text": "한 줄 정리", "accent": [] },
+      "component": {
+        "type": "summary_card",
+        "line": { "text": "차이 = 커널 유무", "accent": ["커널"], "at": { "line": 0, "word": 1 } },
+        "pairs": [
+          { "left": "아두이노", "right": "직접 제어", "accent": false, "at": { "line": 0, "word": 2 } },
+          { "left": "라즈베리파이", "right": "커널 경유", "accent": true, "at": { "line": 0, "word": 3 } }
+        ],
+        "comment": { "badge": "COMMENT", "text": "첫 보드는 뭐였나요?", "icon": "comment", "pulse": true, "at": { "line": 1, "word": 0 } }
+      },
+      "chips": [
+        { "text": "아두이노", "tone": "default", "at": { "line": 2, "word": 0 } },
+        { "text": "라즈베리파이", "tone": "default", "at": { "line": 2, "word": 1 } },
+        { "text": "댓글 환영", "tone": "accent", "at": { "line": 2, "word": 2 } }
+      ],
+      "narration": [
+        { "id": "s07n1", "text": "정리하면, 차이는 커널 유무예요.", "start": 0.2, "end": 2.1, "emphasis": [2] },
+        { "id": "s07n2", "text": "여러분 첫 보드는 뭐였나요?", "start": 2.35, "end": 3.95 },
+        { "id": "s07n3", "text": "아두이노? 라즈베리파이? 댓글로!", "start": 4.2, "end": 6.2 }
+      ],
+      "director_note": "한 줄 정리가 좌→우 마스크로 드러난 뒤 두 줄 리캡. 댓글 배지는 씬 끝까지 펄스. 마지막 프레임 홀드(루프 대비, 퇴장 없음)."
+    }
+  ]
+}
