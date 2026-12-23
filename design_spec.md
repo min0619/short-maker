@@ -1,48 +1,50 @@
-# Shorts Master Design & Retention Spec · `dark-mint` v2.1
+# Shorts Master Design & Retention Spec · `dark-mint-pixel` v3.0
 
 > 시청 유지율(Retention)에 특화된 IT·임베디드 숏폼(릴스/쇼츠) 시리즈 전 편(EP01 ~ EPNN)이 공유하는 **마스터 디자인·유지율 규격서**.
-> 다크 민트(`dark-mint`) 토큰 시스템을 세로형 `1080×1920` 60fps 영상과 32~38초 고속 리텐션 구조에 맞게 규격화했다.
+> v3.0에서는 채널 공식 8비트 칩-로봇 마스코트(`assets/mascot/chipbot.png`)의 컬러·도트 감성을 계승해 **8비트 레트로 게임 UI + 마스코트 해설자(RPG 대화창)** 콘셉트로 전면 고도화했다. (기존 `v2.1` / `v1.0` `dark-mint` 에피소드 하위 호환 유지)
 
 | 항목 | 값 |
 |---|---|
-| 규격 버전 | `schema_version: "2.1"` (v1.0 하위 호환) · 테마 `dark-mint` |
+| 규격 버전 | `schema_version: "3.0"` (v2.1 / v1.0 하위 호환) · 기본 테마 **`dark-mint-pixel`** |
+| 마스코트 자산 | `assets/mascot/chipbot.png` (`CHIP-BOT`, 8비트 픽셀 칩-로봇 해설자) |
 | 캔버스 | `1080 × 1920` px, 9:16, **60fps 고정** |
-| 길이 & 템포 | 실측 오디오 기준 **32~38초**, **8~9개 씬**, 씬당 **3.0~4.5초** 고속 전환 |
+| 길이 & 템포 | 기본 고속 리텐션 **32~38초** 또는 심화 이론 해설 **45~58초**(쇼츠 60초 이내), **8~9개 씬** |
 | 입력 데이터 | `episodes/epNN_storyboard.json` (본 문서 §6·부록 B 스키마 100% 준수) |
 | 출력 템플릿 | `shorts_stage.html` — **에피소드 텍스트 하드코딩 금지**, JSON만 바꾸면 어떤 편이든 렌더 |
-| 기본 음성 | `edge-tts` 남성 음성 **`ko-KR-InJoonNeural`**, `rate="+15%"`, `pitch="+0Hz"` |
+| 기본 음성 | `edge-tts` 남성 음성 **`ko-KR-InJoonNeural`**, `rate="+5%"` (고속형 `+15%`), `pitch="+0Hz"` |
 | 좌표 단위 | 모든 수치는 캔버스 절대 px. 컴포넌트 내부는 **카드 로컬 좌표**(카드 좌상단 = `0,0`) |
 | 시간 단위 | 초(s). `scene.start/end`만 에피소드 절대 시간, 씬 내부 모든 시간은 **씬 상대 시간** |
 
 ```mermaid
 flowchart LR
-  A["sources/ 강의 자료"] --> B["Phase 1~2: 주제 선정 + epNN_storyboard.json"]
+  A["sources/ 강의 자료"] --> B["Phase 1~2: 주제 선정 + epNN_storyboard.json (v3.0 + mascot)"]
   B --> C["gen_audio.py: edge-tts + WordBoundary 실측 재동기화"]
-  C --> D["shorts_stage.html: 60fps WAAPI + translate3d 렌더"]
+  C --> D["shorts_stage.html: 8-bit Pixel Stage + Mascot Presenter + 60fps 렌더"]
   D --> E["build_shorts.py: Playwright 캡처 + FFmpeg 60fps 병합 + ffprobe 검증"]
 ```
 
 ---
 
-## 1. 캔버스 & 세이프존
+## 1. 캔버스 & 세이프존 (v3.0 · 8-Bit Game Stage + Mascot RPG Dialogue)
 
-릴스/쇼츠 플랫폼 UI(하단 캡션·버튼, 우측 아이콘 레일)에 가려지지 않도록 **텍스트·도식은 아래 영역 안에만** 배치한다.
+릴스/쇼츠 플랫폼 UI(하단 캡션·버튼, 우측 아이콘 레일)에 가려지지 않도록 **모든 게임 HUD·도식·마스코트·RPG 대화창은 `y ≤ 1640` 안전 구역 안에만** 배치한다.
 
 ```
 y=0     ┌──────────────────── 1080 ────────────────────┐
-        │                                              │
-y=110   │   ━━ EP01 · HOOK                      01/08  │ eyebrow  (h48)
-y=172   │   뭐가 다를까?                                │ headline (h138)
-y=340   │   ┌──────────── CARD 940×850 (r36) ───────┐  │
-        │   │                                       │  │
-        │   │         component (5종 중 1)          │  │
-        │   │                                       │  │
-y=1190  │   └───────────────────────────────────────┘  │
-y=1220  │       [chip]   [chip]   [chip]               │ chips (h80, idle .25→pop)
-y=1350  │   ┌──── KINETIC CAPTION  x70–1010 ────────┐  │ 하단 키네틱 자막 (최대 2줄)
-        │   │  아두이노랑 [라즈베리파이,] 뭐가…     │  │ (y 1350–1560)
-y=1560  │   └───────────────────────────────────────┘  │
-y=1600  │   ▬▬▬ ▬▬▬ ▬▬▬ ▬▬▬ ▬▬▬ ▬▬▬ ▬▬▬  progress h10  │ 진행 바 (w940)
+        │   [8-BIT PCB CIRCUIT & DOT TILE BACKGROUND]  │
+y=104   │   ■ STAGE 02 · HOOK             QUEST 01/09  │ eyebrow HUD (h48)
+y=164   │   한 보드의 비밀                              │ headline (h132, 픽셀 그림자)
+y=320   │   ╔═══════ PIXEL CARD 940×830 (notched) ═══╗ │
+        │   ║                                        ║ │
+        │   ║         component (6종 중 1)           ║ │
+        │   ║                                        ║ │
+y=1150  │   ╚════════════════════════════════════════╝ │
+y=1182  │      [chip]    [chip]    [chip]              │ pixel chips (h76, 하드 섀도우)
+y=1296  │   ┌─[CHIP-BOT]─────────────────────────────┐ │
+        │   │ ┌──────┐  자율 로봇이 [모터를] 제어하고, │ │ Z_MASCOT (196×196)
+        │   │ │ 👾   │  (1줄/최대2줄 RPG 대화 자막)   │ │ + Z_DIALOGUE RPG 대화창
+y=1566  │   └─┴──────┴────────────────────────────▼──┘ │ (y 1296–1566)
+y=1596  │   [■■■][■■■][■■■][   ][   ][   ]  XP BAR h18 │ 8비트 세그먼트 진행 게이지
 y=1640  ├──────────────────────────────────────────────┤
         │                                              │ ← 플랫폼 하단 UI 존: 텍스트 금지
 y=1920  └──────────────────────────────────────────────┘
@@ -51,26 +53,28 @@ y=1920  └───────────────────────
 
 | 영역 ID | x | y | w | h | 용도 |
 |---|---|---|---|---|---|
-| `Z_EYEBROW` | 70 | 110 | 940 | 48 | 아이브로우 태그 + 씬 카운터 |
-| `Z_HEADLINE` | 70 | 172 | 940 | 138 | 헤드라인 (≤10자, 1줄) |
-| `Z_CARD` | 70 | 340 | 940 | 850 | 컴포넌트 카드 (radius `36px`, 서술형 줄글 금지) |
-| `Z_CHIPS` | 70 | 1220 | 940 | 80 | 키워드 칩 2~3개 (처음부터 중앙 고정 배치, idle 0.25 → Cue 시 팝/점등) |
-| `Z_CAPTION` | 70 | 1350 | 940 | 210 | 하단 키네틱 자막 텍스트 박스 (최대 2줄) |
-| `Z_PROGRESS` | 70 | 1600 | 940 | 10 | 씬 진행 바 (`episode.show_progress`) |
-| `Z_UNSAFE_BOTTOM` | 0 | 1640 | 1080 | 280 | **텍스트·도식 금지** (플랫폼 하단 UI 존, 배경만) |
+| `Z_EYEBROW` | 70 | 104 | 940 | 48 | 상단 게임 HUD (`STAGE · KEYWORD` + 우측 `QUEST 01/09`) |
+| `Z_HEADLINE` | 70 | 164 | 940 | 132 | 헤드라인 (≤10자, 1줄, 픽셀 하드 드롭 섀도우) |
+| `Z_CARD` | 70 | 320 | 940 | 830 | 8비트 노치 코너 컴포넌트 카드 (서술형 줄글 금지) |
+| `Z_CHIPS` | 70 | 1182 | 940 | 76 | 8비트 픽셀 배지 칩 2~3개 (중앙 고정 배치, idle 0.28 → Cue 시 팝) |
+| `Z_MASCOT` | 88 | 1332 | 196 | 196 | **마스코트 해설자(`assets/mascot/chipbot.png`)** 슬롯 (`image-rendering: pixelated`, 발화 연동 바운스·감정 말풍선) |
+| `Z_DIALOGUE` | 70 | 1296 | 940 | 270 | **8비트 RPG 대화창** (좌측 마스코트 슬롯 + 우측 `x=304..990` 키네틱 자막 + 상단 `CHIP-BOT` 네임플레이트 + 우하단 깜빡이는 `▼`) |
+| `Z_PROGRESS` | 70 | 1596 | 940 | 18 | 8비트 게임 세그먼트 XP/HP 진행 게이지 (`episode.show_progress`) |
+| `Z_UNSAFE_BOTTOM` | 0 | 1640 | 1080 | 280 | **텍스트·도식 금지** (플랫폼 하단 UI 존, 8비트 배경만) |
 
 - 콘텐츠 가로 세이프 폭: `x 70 – 1010` (폭 `940px`, 좌우 대칭 여백 `70px`).
-- 상단 자막 밴드를 제거하고 전체 콘텐츠를 상단(`y=110`)부터 꽉 차게 배치하며, 키네틱 자막(`y=1350–1560`)과 진행 바(`y=1600`)를 하단 플랫폼 UI 안전선(`y=1640`) 바로 위에 고정 배치한다.
+- v2.1의 플로팅 자막을 v3.0에서는 **마스코트 해설자가 직접 말하는 RPG 대화창(`Z_DIALOGUE`)**으로 통합하되, 하단 안전선(`y=1640`) 위 배치를 엄수한다.
 
-### 1.1 배경 레이어 (z-index 순)
+### 1.1 8비트 게임 배경 레이어 (z-index 순)
 
 | z | 레이어 | 규격 |
 |---|---|---|
-| 0 | 베이스 | 전체 `#101214` |
-| 1 | 도트 그리드 | 전체 `y 0–1920`, 배경색 `#121619` + `radial-gradient(#36414199 2.4px, transparent 2.85px) 0 0 / 48px 48px`. `mask-image: linear-gradient(#000 0 76%, transparent 95%)` 로 하단으로 페이드 |
-| 2 | 앰비언트 글로우 | 중심 `(540, 765)`, `960×820` 타원, `radial-gradient(#57d9a9 @ .11 → 0)` |
-| 10 | 씬 콘텐츠 | eyebrow · headline · card · chips |
-| 20 | 자막 & 진행 바 | 하단 고정 키네틱 자막(`y 1350–1560`) + 진행 바(`y 1600`) 항상 최상위 |
+| 0 | 콘솔 베이스 | 전체 `#0e1214` (마스코트 배경과 동일 톤) |
+| 1 | 8비트 도트 타일맵 | `image-rendering: pixelated`. `32×32px` 픽셀 격자(`#141c1d` 바탕 + `4×4px` 정사각형 도트 `#253434`). 하단 `y > 1640`으로 자연 페이드 |
+| 2 | 픽셀 PCB 회로 & 비아 패드 | 마스코트(`chipbot.png`) 네 귀퉁이 패턴을 계승한 **45° 꺾임 픽셀 회로 배선(`#344646`, 4px 스텝)** + **사각 민트 비아 패드(`16×16px`, `#77e1bd` 외곽 + 어두운 중앙 홀)**를 캔버스 외곽 코너에 배치. 씬 진행에 맞춰 미세 픽셀 데이터 펄스 이동 |
+| 3 | 미세 CRT 스캔라인 & 비트 파티클 | `repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.14) 3px 4px)` (opacity `.35`, 가독성 저해 금지) + 천천히 부유하는 `6×6px` 정사각 민트 픽셀 파티클 6~8개 |
+| 10 | 씬 콘텐츠 | 상단 게임 HUD(`eyebrow`) · 헤드라인 · 8비트 픽셀 카드 · 픽셀 칩 |
+| 20 | 마스코트 & RPG 대화창 · XP 바 | `Z_DIALOGUE`(`Z_MASCOT` + 키네틱 자막) + `Z_PROGRESS`(세그먼트 XP 바) 항상 최상위 |
 
 ---
 
@@ -111,8 +115,14 @@ y=1920  └───────────────────────
 | `--label-off` | `#bfccd3` | 계층도 off 라벨 | off 레이어 라벨 |
 | `--dash` | `#72868a` | 계층도 점선 | 커넥터, absent 레이어 |
 | `--glow` | `#57d9a9` | `radialGradient#glow` | 점등 글로우 (불투명도 .10~.24) |
-| `--warn` ⚠️확장 | `#f0a986` | *(원본에 없음)* | **MYTH 배지·취소선 전용**. 그 외 사용 금지 |
+| `--warn` ⚠️확장 | `#f0a986` | *(원본에 없음)* | **MYTH 배지·취소선·경고 말풍선 전용**. 그 외 사용 금지 |
 | `--warn-bg` ⚠️확장 | `#2a211d` | *(원본에 없음)* | MYTH 배지 바탕 |
+| `--px-grid` 🆕v3.0 | `#253434` | `chipbot.png` 배경 도트 | 8비트 사각 도트 타일(`4×4px` / `32px` 간격) |
+| `--px-circuit` 🆕v3.0 | `#455859` | `chipbot.png` 코너 회로 | 45° 계단형 픽셀 PCB 배선 |
+| `--px-bevel-hi` 🆕v3.0 | `#495b62` | 8비트 픽셀 하이라이트 | 픽셀 카드/대화창 상·좌측 베벨 |
+| `--px-bevel-lo` 🆕v3.0 | `#080b0d` | 8비트 하드 섀도우 | 블러 없는 계단형 하드 드롭 섀도우 (`8px 8px 0`) |
+| `--px-hp-bg` 🆕v3.0 | `#1a2326` | 8비트 게이지 빈 칸 | 세그먼트 XP/HP 진행 바 비활성 칸 |
+| `--mascot-body` 🆕v3.0 | `#d3dbe0` | `chipbot.png` 본체 | 마스코트 본체 기준 색 (팔레트 조화용) |
 
 > [!IMPORTANT]
 > 민트(`--accent`)는 "시선이 꽂힐 곳"에만 쓴다. **씬당 민트 텍스트 강조는 최대 2개**(§9 규칙 R6). 점등된 도식 면(on 레이어, active 스텝, accent 셀)은 한 순간에 1개만 존재한다.
@@ -142,20 +152,22 @@ y=1920  └───────────────────────
 
 **자동 맞춤(auto-fit)**: 모든 한글 텍스트 요소는 지정 폭을 넘으면 `2px` 단위로 폰트를 줄인다. 최소값: headline 76, hero 104, label 38, chip 26, caption 56. 최소값에서도 넘치면 프리뷰 모드에서 빨간 경고 테두리(`#ff5a5a` 4px) 표시.
 
-### 2.3 스케일·간격·형태
+### 2.3 스케일·간격·형태 (v3.0 · 8-Bit Stepped Pixel Geometry)
 
-원본 데스크톱 UI 대비 **×2.5 스케일**을 기준으로 정수화했다.
+v3.0(`dark-mint-pixel`)에서는 둥근 모던 카드(`36px` radius)와 흐릿한 글래스 그림자를 폐기하고, **`4px` 픽셀 그리드 기반의 각진 계단형(notched corner) 레트로 게임 UI**를 기본 형태로 채택한다.
 
-| 토큰 | 원본 | 숏폼 값 |
+| 토큰 | v2.1 (`dark-mint`) | **v3.0 (`dark-mint-pixel` 기본)** |
 |---|---|---|
-| `--r-card` | `.box` 15px | **36px** |
-| `--r-tile` | — | 32px |
-| `--r-cell` | `.numbers` 9px | 24px |
-| `--r-chip` | `.chip` 6px | 16px |
-| `--bw` / `--bw-strong` | 1px | **2px / 3px** (점등·활성은 3px) |
-| eyebrow bar | `21×2`, gap 10 | **52×5**, gap 24 |
-| 카드 그림자 | `0 20px 100px #0006` | `0 40px 120px #00000066` |
-| 점등 글로우 | — | `0 0 0 6px #77e1bd22, 0 24px 80px #57d9a93d` |
+| `--px-unit` | — | **`4px`** (모든 픽셀 스텝·테두리·그림자의 기본 배수) |
+| `--r-card` | `36px` | **`0px` + 8비트 노치 코너(`clip-path` 12px 계단 컷)** |
+| `--r-tile` | `32px` | **`4px` (각진 픽셀 타일)** |
+| `--r-cell` | `24px` | **`4px`** |
+| `--r-chip` | `16px` | **`4px` (8비트 픽셀 배지)** |
+| `--bw` / `--bw-strong` | `2px / 3px` | **`4px / 4px` (이중 픽셀 보더 `outline + inset bevel`)** |
+| eyebrow bar | `52×5` 선 | **`16×16` 픽셀 사각 아이콘(`■`) + 20px gap** |
+| 카드 그림자 | `0 40px 120px #00000066` | **`10px 10px 0 #080b0d`** (블러 없는 8비트 하드 드롭 섀도우) |
+| 점등 글로우 | 부드러운 광채 | **`0 0 0 4px #77e1bd, 8px 8px 0 #0c261f`** (픽셀 아웃라인 강조) |
+| 스프라이트 렌더링 | 기본 보간 | **`image-rendering: pixelated;`** (마스코트·8비트 아이콘 필수) |
 
 ### 2.4 이징
 
@@ -187,6 +199,18 @@ y=1920  └───────────────────────
   --r-card:36px; --r-tile:36px; --r-cell:28px; --r-chip:18px;
   --ease-out:cubic-bezier(.2,.8,.2,1); --ease-pop:cubic-bezier(.34,1.56,.64,1); --ease-io:cubic-bezier(.65,0,.35,1);
   --glow-on:0 0 0 6px #77e1bd22, 0 24px 80px #57d9a93d;
+}
+:root[data-theme="dark-mint-pixel"]{
+  --bg:#0e1214; --grid-bg:#11191a; --grid-dot:#253434;
+  --pane:#151b1e; --pane-2:#1d2629; --pane-3:#0e1416;
+  --line:#3a4b4f; --line-2:#45585c; --line-3:#4d6166; --rule:#273336;
+  --px-unit:4px; --px-grid:#253434; --px-circuit:#455859;
+  --px-bevel-hi:#51666b; --px-bevel-lo:#080b0d; --px-hp-bg:#1a2326;
+  --mascot-body:#d3dbe0;
+  --r-card:0px; --r-tile:4px; --r-cell:4px; --r-chip:4px;
+  --px-shadow:10px 10px 0 #080b0d;
+  --px-shadow-sm:6px 6px 0 #080b0d;
+  --glow-on:0 0 0 4px #77e1bd, 8px 8px 0 #0c261f;
 }
 #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--bg);
   font-family:var(--font-ko);color:var(--text);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
@@ -221,23 +245,33 @@ y=1920  └───────────────────────
 
 ---
 
-## 4. 하단 키네틱 자막 규격
+## 4. 마스코트 해설자 & RPG 대화창 키네틱 자막 규격 (v3.0 핵심)
+
+v3.0에서는 채널 마스코트 **`CHIP-BOT` (`assets/mascot/chipbot.png`)**이 화면 하단 좌측에 상시 등장해 **8비트 RPG 게임 대화창** 안에서 직접 설명하는 연출을 기본으로 한다.
+
+### 4.1 마스코트 해설자 (`Z_MASCOT` x88 y1332 w196 h196)
+
+| 속성 | 규격 |
+|---|---|
+| 기본 스프라이트 | `assets/mascot/chipbot.png` (`image-rendering: pixelated`, 코너 프레임 크롭 또는 캐릭터만 분리 배치) |
+| 배치 위치 | 기본 `left` (`Z_DIALOGUE` 좌측 슬롯 `196×196`, 상단으로 살짝 돌출 허용 `y=1312`~`1548`). `scene.mascot.position: "right"` 시 우측 반전(`scaleX(-1)`) 가능 |
+| **발화 연동 애니메이션** | `narration[].words[]` 구간 동안(음성이 나오는 순간에만!) 2스텝 8비트 픽셀 바운스(`translateY(0 → -8px → 0)`, 스텝 주기 `180ms` `steps(2)`) + 안테나 민트 글로우 펄스. 쉼 구간에는 즉시 정지(idle)해 진짜 말하는 느낌 구현 |
+| **감정 상태 (`scene.mascot.mood`)** | 5종 프리셋을 씬 성격에 맞게 지정:<br>• `question` (`hook`): 좌우 미세 틸트(`±4°`) + 머리 위 8비트 픽셀 말풍선 `[ ? ]` (`--accent`)<br>• `alert` (`myth`): 빠른 픽셀 쉐이크(`±6px`, 240ms) + 주황 말풍선 `[ ! ]` (`--warn`)<br>• `explain` (`core`): 카드 도식 방향으로 살짝 기울임 + 주기적 민트 안테나 펄스<br>• `talk` (기본): 안정적인 발화 바운스<br>• `celebrate` (`summary`): 2연속 픽셀 점프(`-14px`) + 안테나 주변 `6×6px` 민트 반짝이 3개 |
+| 감정 말풍선 (`scene.mascot.bubble`) | 선택 문자열(≤4자, 예: `"?"`, `"!"`, `"OK"`, `"CPU"`). 마스코트 우상단(`x+148, y-22`)에 8비트 픽셀 말풍선 박스로 팝 |
+
+### 4.2 RPG 대화창 & 키네틱 자막 (`Z_DIALOGUE` x70 y1296 w940 h270)
 
 | 속성 | 값 |
 |---|---|
-| 위치 | `Z_CAPTION` x70 y1350 w940 h210, **하단 플랫폼 UI 존(`y 1640–1920`) 바로 위 안전 구역에 고정** (씬 전환과 무관하게 항상 같은 자리) |
-| 정렬 | 가로·세로 가운데, 최대 2줄 (줄당 약 14자) |
-| 폰트 | `T_CAPTION`: `"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif` 68px/1.38, 700, -0.03em |
-| 가독성 | `text-shadow: 0 4px 18px #000000cc` |
-| 단위 | `narration[].text`를 공백(`/\s+/`)으로 분리한 **어절 = word** |
-| 단어 색 상태 | 미발음 `--dim #919aa4` · 발음 완료 `--text #f0f2f3` · 발음 중 `--accent-ink #0b2820` (민트 박스 위) · `emphasis` 지정 어절(미발음/완료 시) `--accent` |
-| 하이라이트 박스 | 단일 절대배치 요소 1개가 단어 사이를 **`transform: translate3d(x, y, 0)`** 기반으로 이동(서브픽셀 보간). bg `--accent #77e1bd`, radius 18, 높이 84, 단어 bbox 기준 좌우 +16px (`x = word.left − 16`, `w = word.width + 32`), 단어 라인박스 세로 중앙 |
-| 박스 이동 | 새 단어 `t0`에서 시작해 **110ms** 동안 `x, y, width`를 `easeOutCubic` 보간 (줄바꿈 이동 포함) |
-| 박스 첫 등장 | 라인의 첫 단어 `t0`에서 scale `.85→1`, opacity `0→1`, 80ms |
-| 박스 퇴장 | 라인 마지막 단어 `t1 + 0.10s`부터 120ms opacity → 0 (이후 전 단어 `--text`) |
-| 라인 등장 | `line.start − 0.06s`에 opacity `0→1`, translateY `20→0`, 160ms `--ease-out` |
-| 라인 유지 | 다음 라인 등장 시점까지 유지(씬 경계에서도 유지). 다음 라인은 이전 라인을 100ms 크로스페이드로 교체 |
-| 첫 프레임 | 에피소드 첫 라인은 `t=0`부터 미발음 색으로 이미 표시 (썸네일용) |
+| 외형 (RPG 박스) | bg `--pane #151b1e`, `4px solid var(--line-2)`, 내부 `inset 0 0 0 4px #0b1012`, 하드 섀도우 `10px 10px 0 #080b0d` (v2.1 `dark-mint` 테마에서는 기존 투명 플로팅 자막 유지) |
+| 화자 네임플레이트 | 대화창 좌상단 테두리 위(`x=304, y=1274`)에 8비트 배지 **`CHIP-BOT`** (`JetBrains Mono` 26px 700, `--accent-ink` on `--accent`, `4px 4px 0 #080b0d`) |
+| 자막 텍스트 영역 | `x=308..978` (폭 `670px`), 세로 중앙, **1줄 권장 / 최대 2줄** (1줄 기준 12~16자, 초과 시 자연 2줄) |
+| 폰트 | `T_CAPTION`: `"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif` `56px/1.34`, `700`, `-0.03em` (v2.1 플로팅 모드 `68px`, auto-fit 최소 `44px`) |
+| 어절 간격 & 박스 정렬 | `column-gap: 28px`(플로팅 `32px`), `row-gap: 8px`. 하이라이트 박스 패딩 `±12px` (`x = word.left - 12`, `w = word.width + 24`), `h = 72`(플로팅 `82`), 한글 광학 세로 중심 `+2px` 보정, **라인 진입 `activeLineOffsetY`를 박스에 동일 적용**해 텍스트·박스 100% 픽셀 락 |
+| 단어 색 상태 | 미발음 `--dim #919aa4` · 발음 완료 `--text #f0f2f3` · 발음 중 `--accent-ink #0b2820` (민트 박스 위) · `emphasis` 지정 어절 `--accent` |
+| 하이라이트 박스 | 단일 절대배치 요소 1개가 단어 사이를 `translate3d`로 이동(`110ms` `easeOutCubic`), 각진 `4px` 픽셀 반경 + `4px 4px 0 #0b2820` 섀도우 |
+| 진행 커서 (`▼`) | 대화창 우하단(`right: 24px, bottom: 18px`)에 8비트 민트 역삼각형 `▼`가 `0.6s` 주기로 깜빡임 (`steps(2)`) |
+| 첫 프레임 | 에피소드 첫 라인과 마스코트는 `t=0`부터 표시 (썸네일용) |
 
 ### 4.1 단어 타이밍 결정 순서
 1. `narration[].words[]`(TTS WordBoundary로 주입된 `t0/t1`)가 있으면 그대로 사용 — `timing.mode: "tts"`.
@@ -497,22 +531,27 @@ function capBox(t, words, rects){            // rects = 레이아웃 측정값
 
 ---
 
-## 6. 스토리보드 JSON 구조
+## 6. 스토리보드 JSON 구조 (v3.0)
 
 ### 6.1 최상위
 
 ```json
 {
-  "schema_version": "2.1",
+  "schema_version": "3.0",
   "episode": {
-    "id": "ep02", "series": "…", "title": "…", "topic": "…",
+    "id": "ep03", "series": "…", "title": "…", "topic": "…",
     "source": "sources/lecture.html",
-    "duration": 35.0, "fps": 60, "canvas": { "w": 1080, "h": 1920 },
-    "theme": "dark-mint", "show_progress": true
+    "duration": 36.0, "fps": 60, "canvas": { "w": 1080, "h": 1920 },
+    "theme": "dark-mint-pixel", "show_progress": true,
+    "mascot": {
+      "name": "CHIP-BOT",
+      "sprite": "assets/mascot/chipbot.png",
+      "style": "8bit-rpg"
+    }
   },
-  "voice":  { "engine": "edge-tts", "voice": "ko-KR-InJoonNeural", "rate": "+15%", "pitch": "+0Hz" },
+  "voice":  { "engine": "edge-tts", "voice": "ko-KR-InJoonNeural", "rate": "+5%", "pitch": "+0Hz" },
   "timing": { "mode": "estimated" },
-  "scenes": [ /* Scene × 8~9 (3.0~4.5s/씬, 같은 컴포넌트 연속 금지) */ ]
+  "scenes": [ /* Scene × 8~9 (같은 컴포넌트 연속 금지, 씬별 mascot mood 지정) */ ]
 }
 ```
 
@@ -524,16 +563,16 @@ function capBox(t, words, rects){            // rects = 레이아웃 측정값
   "phase": "core",
   "start": 12.5,
   "end": 17.8,
-  "eyebrow": "EP01 · LINUX STACK",
-  "headline": { "text": "커널 = 관리자", "accent": ["커널"] },
+  "eyebrow": "STAGE 03 · SCHEDULER",
+  "headline": { "text": "CPU 시간 배분", "accent": ["시간 배분"] },
+  "mascot": { "mood": "explain", "position": "left", "bubble": "CPU" },
   "component": { "type": "stack_diagram", "...": "..." },
   "chips": [
-    { "text": "CPU", "tone": "default", "at": { "line": 1, "word": 0 } },
-    { "text": "메모리", "tone": "default", "at": { "line": 1, "word": 1 } }
+    { "text": "CFS", "tone": "default", "at": { "line": 0, "word": 0 } },
+    { "text": "sched", "tone": "default", "at": { "line": 0, "word": 1 } }
   ],
   "narration": [
-    { "id": "s03n1", "text": "커널은 앱과 하드웨어 사이 관리자예요.", "start": 0.2, "end": 2.5, "emphasis": [0] },
-    { "id": "s03n2", "text": "CPU랑 메모리, 장치를 관리하죠.", "tts": "씨피유랑 메모리, 장치를 관리하죠.", "start": 2.75, "end": 4.65 }
+    { "id": "s03n1", "text": "스케줄러가 실행 시간을 쪼개요.", "start": 0.08, "end": 2.2, "emphasis": [0] }
   ],
   "director_note": "렌더러는 무시. 연출 의도 메모."
 }
@@ -544,9 +583,10 @@ function capBox(t, words, rects){            // rects = 레이아웃 측정값
 | `id` | `s01`~`s09`, 배열 순서와 일치 |
 | `phase` | `hook` → `myth` → `core` → `rehook`(선택) → `conclusion`(선택) → `summary` 순서 (`rehook`/`conclusion`을 `core`로 표기해도 허용) |
 | `start / end` | **에피소드 절대 초**. `scenes[0].start = 0`, `scenes[i].start = scenes[i−1].end`, 마지막 `end = episode.duration` |
-| `eyebrow` | 대문자 ASCII·숫자·공백·`·`·`/`·`-`, ≤28자. 관례 `EPNN · KEYWORD` |
+| `eyebrow` | 대문자 ASCII·숫자·공백·`·`·`/`·`-`, ≤28자. 관례 `STAGE NN · KEYWORD` 또는 `EPNN · KEYWORD` |
 | `headline` | `text` ≤10자, `accent[]` ≤2 (text의 부분 문자열) |
-| `component` | 5종 중 1개 (§5). **인접 씬에서 같은 `component.type` 연속 사용 금지** |
+| `mascot` 🆕v3.0 | 선택(v3.0 권장). `{ mood: "talk"\|"question"\|"alert"\|"explain"\|"celebrate", position: "left"\|"right", bubble?: string(≤4자) }` |
+| `component` | 5종(+ `robot_demo`) 중 1개 (§5). **인접 씬에서 같은 `component.type` 연속 사용 금지** |
 | `chips` | 2~3개. `tone: "accent"` ≤1. `at` 생략 시 `0.35 + i×0.08` |
 | `narration` | 1~3줄. **`start/end`는 씬 상대 초**. `text` **12~20자** 구어체 1문장 |
 | `narration[].tts` | 선택. 발음 교정용(예: `LED`→`엘이디`). **어절 수가 `text`와 같아야 함** (단어 타이밍 정렬) |
@@ -699,7 +739,8 @@ window.stage = {
 | R11 | 안전 영역: 렌더된 모든 텍스트·도식 bbox가 `Z_UNSAFE_BOTTOM`(`y>1640`) 및 좌우 여백(`x<70` 또는 `x>1010`)을 침범하지 않음 | bbox |
 | R12 | auto-fit 최소 폰트에서도 넘침 없음 | 측정 |
 | R13 | **같은 컴포넌트 타입 연속 사용 금지**: `scenes[i].component.type !== scenes[i-1].component.type` | 인접 씬 비교 |
-| R14 | **이탈 신호 없는 엔딩**: *"정리하면"*, *"지금까지"*, *"구독"*, *"좋아요"* 등 마무리 클리셰 금지 | 내레이션 정규식 |
+| R14 | **이탈 신호 & 부자연스러운 표현 금지**: *"정리하면"*, *"지금까지"*, *"구독"*, *"좋아요"*, 설교형 클리셰(*"외울 이론이 아녜요"*), 억지 비유(*"장애 지도"*) 금지. 실무 표준 용어 사용(예: *"메모리 격리"* 대신 *"메모리 보호"*) | 내레이션 정규식 + 편집 검수 |
+| R15 🆕v3.0 | **8비트 마스코트 정합성**: `dark-mint-pixel` 테마에서 `assets/mascot/chipbot.png` 로드 완료, `image-rendering: pixelated` 적용, 마스코트·RPG 대화창(`Z_DIALOGUE`)이 `y ≤ 1640` 안전 구역을 침범하지 않고 발화 타이밍(`words[]`)과 동기화됨 | 이미지 로드 + bbox + 발화 동기화 |
 
 **에피소드 작성 순서 권장**: 주제 선정(오픈 루프·8초 반전·결론) → 8~9씬 리텐션 타임라인 설계 → 컴포넌트 교차 배치(연속 중복 금지) → 12~20자 구어체 내레이션 → 어절 Cue 연결 → R1~R14 셀프 체크.
 
@@ -748,12 +789,12 @@ window.stage = {
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "shorts-storyboard-2.1",
+  "$id": "shorts-storyboard-3.0",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "episode", "voice", "timing", "scenes"],
   "properties": {
-    "schema_version": { "enum": ["1.0", "2.1"] },
+    "schema_version": { "enum": ["1.0", "2.1", "3.0"] },
     "episode": {
       "type": "object",
       "additionalProperties": false,
@@ -764,14 +805,24 @@ window.stage = {
         "title": { "type": "string" },
         "topic": { "type": "string" },
         "source": { "type": "string" },
-        "duration": { "type": "number", "minimum": 32, "maximum": 38 },
+        "duration": { "type": "number", "minimum": 32, "maximum": 60 },
         "fps": { "enum": [60, 30] },
         "canvas": {
           "type": "object", "additionalProperties": false, "required": ["w", "h"],
           "properties": { "w": { "const": 1080 }, "h": { "const": 1920 } }
         },
-        "theme": { "const": "dark-mint" },
-        "show_progress": { "type": "boolean" }
+        "theme": { "enum": ["dark-mint", "dark-mint-pixel"] },
+        "show_progress": { "type": "boolean" },
+        "mascot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "sprite"],
+          "properties": {
+            "name": { "type": "string", "maxLength": 14 },
+            "sprite": { "type": "string" },
+            "style": { "enum": ["8bit-rpg", "corner"] }
+          }
+        }
       }
     },
     "voice": {
@@ -849,6 +900,15 @@ window.stage = {
         "end": { "type": "number", "minimum": 0 },
         "eyebrow": { "allOf": [{ "$ref": "#/$defs/ascii_tag" }, { "maxLength": 28 }] },
         "headline": { "$ref": "#/$defs/headline" },
+        "mascot": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mood": { "enum": ["talk", "question", "alert", "explain", "celebrate"] },
+            "position": { "enum": ["left", "right"] },
+            "bubble": { "type": "string", "maxLength": 4 }
+          }
+        },
         "component": {
           "oneOf": [
             { "$ref": "#/$defs/hook_card" }, { "$ref": "#/$defs/stack_diagram" }, { "$ref": "#/$defs/versus_card" },

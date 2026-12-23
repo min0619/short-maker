@@ -1,0 +1,410 @@
+{
+  "schema_version": "2.1",
+  "episode": {
+    "id": "ep02",
+    "series": "임베디드 리눅스 핵심 입문",
+    "title": "자율 로봇 한 보드에서 카메라·AI·통신이 안 멈추는 이유 — 리눅스 커널 핵심 역할",
+    "topic": "자율 로봇 보드에서 카메라 AI 추론·I2C 센서·관제 서버 통신이 동시에 동작할 때 리눅스 커널이 스케줄링·가상 메모리 보호·VFS·드라이버/IRQ·IPC/소켓·자원 회수로 충돌을 막는 원리",
+    "source": "sources/Embedded_Linux_W01_v2.html",
+    "duration": 50.0,
+    "fps": 60,
+    "canvas": { "w": 1080, "h": 1920 },
+    "theme": "dark-mint",
+    "show_progress": true
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "ko-KR-InJoonNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "timing": { "mode": "estimated" },
+  "scenes": [
+    {
+      "id": "s01",
+      "phase": "hook",
+      "start": 0.0,
+      "end": 6.4,
+      "eyebrow": "EP02 · HOOK",
+      "headline": { "text": "한 보드의 비밀", "accent": ["비밀"] },
+      "component": {
+        "type": "robot_demo",
+        "video_frames": { "dir": "assets/robot/drive_frames", "count": 228, "fps": 24, "pad": 4, "ext": "jpg" },
+        "motor_at": { "line": 0, "word": 2 },
+        "sensor_at": { "line": 1, "word": 0 },
+        "ai_at": { "line": 1, "word": 2 },
+        "how_at": { "line": 2, "word": 2 },
+        "badge_text": "HOW?",
+        "banner_text": "한 보드에서 동시 처리",
+        "tasks": [
+          { "key": "motor", "label": "모터 제어", "sub": "MOTOR · PWM" },
+          { "key": "sensor", "label": "센서 수집", "sub": "SENSOR · I2C" },
+          { "key": "ai", "label": "AI 추론", "sub": "AI · VISION" }
+        ]
+      },
+      "chips": [
+        { "text": "MOTOR", "tone": "default", "at": { "line": 0, "word": 2 } },
+        { "text": "SENSOR", "tone": "default", "at": { "line": 1, "word": 0 } },
+        { "text": "AI 추론", "tone": "accent", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        {
+          "id": "s01n1",
+          "text": "자율 로봇이 모터를 제어하고,",
+          "start": 0.08,
+          "end": 2.15
+        },
+        {
+          "id": "s01n2",
+          "text": "센서 수집과 AI 추론까지 하죠.",
+          "tts": "센서 수집과 에이아이 추론까지 하죠.",
+          "start": 2.26,
+          "end": 4.25
+        },
+        {
+          "id": "s01n3",
+          "text": "한 보드에서 어떻게 다 될까요?",
+          "start": 4.36,
+          "end": 6.18,
+          "emphasis": [2]
+        }
+      ],
+      "director_note": "60fps 자율로봇 애니메이션 훅. 모터 구동→라이다/초음파 센서 파동→AI 장애물 인식 박스→HOW? 배너 순차 점등."
+    },
+    {
+      "id": "s02",
+      "phase": "myth",
+      "start": 6.4,
+      "end": 12.6,
+      "eyebrow": "EP02 · WHY KERNEL",
+      "headline": { "text": "커널의 필요성", "accent": ["필요성"] },
+      "component": {
+        "type": "versus_card",
+        "left": { "title": "커널 없으면", "tag": "NO KERNEL", "icon": "x" },
+        "right": { "title": "커널 있으면", "tag": "MANAGER", "icon": "kernel" },
+        "rows": [
+          { "label": "자원", "left": "서로 충돌", "right": "실시간 조율", "accent": "none", "at": { "line": 1, "word": 1 } },
+          { "label": "시스템", "left": "즉시 정지", "right": "안정 동작", "accent": "right", "at": { "line": 2, "word": 1 } }
+        ]
+      },
+      "chips": [
+        { "text": "단순 실행기", "tone": "default", "at": { "line": 0, "word": 0 }, "strike_at": { "line": 2, "word": 0 } },
+        { "text": "충돌 방지", "tone": "default", "at": { "line": 1, "word": 1 } },
+        { "text": "핵심 관리자", "tone": "accent", "at": { "line": 2, "word": 1 } }
+      ],
+      "narration": [
+        {
+          "id": "s02n1",
+          "text": "관리자 없이 자원을 같이 쓰면,",
+          "start": 0.08,
+          "end": 2.15
+        },
+        {
+          "id": "s02n2",
+          "text": "앱끼리 충돌해 보드가 멈춰요.",
+          "start": 2.26,
+          "end": 4.22,
+          "emphasis": [1]
+        },
+        {
+          "id": "s02n3",
+          "text": "그래서 커널이 꼭 필요하죠.",
+          "start": 4.33,
+          "end": 6.02,
+          "emphasis": [1]
+        }
+      ],
+      "director_note": "커널이 없을 때의 자원 충돌과 정지를 먼저 보여주고, 실시간 자원 관리자로서 커널의 필요성을 강조."
+    },
+    {
+      "id": "s03",
+      "phase": "core",
+      "start": 12.6,
+      "end": 18.8,
+      "eyebrow": "EP02 · SCHEDULER",
+      "headline": { "text": "CPU 시간 배분", "accent": ["시간 배분"] },
+      "component": {
+        "type": "stack_diagram",
+        "mode": "linux",
+        "layers": [
+          { "key": "app", "label": "스레드들", "sub": "CAM/AI/MQTT", "icon": "multi", "state": "present" },
+          { "key": "kernel", "label": "스케줄러", "sub": "SCHED/SWITCH", "icon": "kernel", "state": "present" },
+          { "key": "hw", "label": "CPU 코어", "sub": "CPU CORE", "icon": "hardware", "state": "present" }
+        ],
+        "focus": [
+          { "layer": "app", "at": { "line": 0, "word": 0 } },
+          { "layer": "kernel", "at": { "line": 2, "word": 0 } }
+        ],
+        "link": "through"
+      },
+      "chips": [
+        { "text": "CFS", "tone": "default", "at": { "line": 2, "word": 0 } },
+        { "text": "sched", "tone": "default", "at": { "line": 2, "word": 1 } },
+        { "text": "문맥 전환", "tone": "accent", "at": { "line": 2, "word": 3 } }
+      ],
+      "narration": [
+        {
+          "id": "s03n1",
+          "text": "AI 연산이 CPU를 독점하면,",
+          "tts": "에이아이 연산이 씨피유를 독점하면,",
+          "start": 0.08,
+          "end": 2.15
+        },
+        {
+          "id": "s03n2",
+          "text": "센서랑 통신이 바로 밀려요.",
+          "start": 2.26,
+          "end": 4.05
+        },
+        {
+          "id": "s03n3",
+          "text": "스케줄러가 실행 시간을 쪼개요.",
+          "start": 4.16,
+          "end": 6.02,
+          "emphasis": [0]
+        }
+      ],
+      "director_note": "이론 1: 무거운 AI 연산의 CPU 독점 문제 → 커널 스케줄러의 밀리초 단위 시간 분할 및 문맥 전환 설명."
+    },
+    {
+      "id": "s04",
+      "phase": "core",
+      "start": 18.8,
+      "end": 25.0,
+      "eyebrow": "EP02 · VIRTUAL MEM",
+      "headline": { "text": "가상 메모리 보호", "accent": ["메모리 보호"] },
+      "component": {
+        "type": "versus_card",
+        "left": { "title": "프로세스 A", "tag": "USER MEM", "icon": "app" },
+        "right": { "title": "메모리 보호", "tag": "MMU / PAGE", "icon": "kernel" },
+        "rows": [
+          { "label": "주소", "left": "가상 공간", "right": "영역 보호", "accent": "none", "at": { "line": 0, "word": 1 } },
+          { "label": "보호", "left": "침범 차단", "right": "보드 생존", "accent": "right", "at": { "line": 2, "word": 3 } }
+        ]
+      },
+      "chips": [
+        { "text": "MMU", "tone": "default", "at": { "line": 0, "word": 1 } },
+        { "text": "kmalloc", "tone": "default", "at": { "line": 1, "word": 2 } },
+        { "text": "메모리 보호", "tone": "accent", "at": { "line": 2, "word": 3 } }
+      ],
+      "narration": [
+        {
+          "id": "s04n1",
+          "text": "프로세스마다 가상 주소를 줘요.",
+          "start": 0.08,
+          "end": 2.08
+        },
+        {
+          "id": "s04n2",
+          "text": "다른 앱 메모리 침범을 막죠.",
+          "start": 2.19,
+          "end": 4.05
+        },
+        {
+          "id": "s04n3",
+          "text": "한 앱이 뻗어도 보드는 살아요.",
+          "start": 4.16,
+          "end": 6.02,
+          "emphasis": [4]
+        }
+      ],
+      "director_note": "이론 2: 가상 주소 공간 부여 → 페이지 테이블·MMU 침범 차단 → 단일 앱 장애 보호까지 3단 전개."
+    },
+    {
+      "id": "s05",
+      "phase": "core",
+      "start": 25.0,
+      "end": 30.0,
+      "eyebrow": "EP02 · VFS / SYSCALL",
+      "headline": { "text": "공통 파일 추상화", "accent": ["파일 추상화"] },
+      "component": {
+        "type": "flow_card",
+        "orientation": "vertical",
+        "steps": [
+          { "label": "앱 요청", "sub": "SYSCALL", "icon": "app", "at": { "line": 0, "word": 0 } },
+          { "label": "가상 파일", "sub": "VFS", "icon": "kernel", "at": { "line": 1, "word": 1 } },
+          { "label": "장치 연결", "sub": "DEV NODE", "icon": "box", "at": { "line": 1, "word": 3 } }
+        ]
+      },
+      "chips": [
+        { "text": "syscall", "tone": "default", "at": { "line": 0, "word": 1 } },
+        { "text": "VFS", "tone": "accent", "at": { "line": 1, "word": 1 } },
+        { "text": "공통 경로", "tone": "default", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        {
+          "id": "s05n1",
+          "text": "장치마다 제어 방식이 달라요.",
+          "start": 0.08,
+          "end": 2.32
+        },
+        {
+          "id": "s05n2",
+          "text": "커널이 파일로 통일해 받죠.",
+          "start": 2.43,
+          "end": 4.68,
+          "emphasis": [1]
+        }
+      ],
+      "director_note": "이론 3: 장치마다 다른 하드웨어 구조를 VFS 가상 파일 계층으로 통일해 앱이 일관된 시스템 콜로 접근하는 원리."
+    },
+    {
+      "id": "s06",
+      "phase": "core",
+      "start": 30.0,
+      "end": 35.0,
+      "eyebrow": "EP02 · DRIVER / IRQ",
+      "headline": { "text": "장치 제어와 IRQ", "accent": ["IRQ"] },
+      "component": {
+        "type": "stack_diagram",
+        "mode": "linux",
+        "layers": [
+          { "key": "app", "label": "센서 앱", "sub": "USER APP", "icon": "app", "state": "present" },
+          { "key": "kernel", "label": "드라이버", "sub": "DRIVER / IRQ", "icon": "kernel", "state": "present" },
+          { "key": "hw", "label": "주변장치", "sub": "I2C / CAM", "icon": "led", "state": "present" }
+        ],
+        "focus": [
+          { "layer": "hw", "at": { "line": 0, "word": 0 } },
+          { "layer": "kernel", "at": { "line": 1, "word": 1 } }
+        ],
+        "link": "through"
+      },
+      "chips": [
+        { "text": "driver", "tone": "default", "at": { "line": 0, "word": 2 } },
+        { "text": "IRQ", "tone": "accent", "at": { "line": 1, "word": 1 } },
+        { "text": "printk", "tone": "default", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        {
+          "id": "s06n1",
+          "text": "핀 제어는 드라이버가 전담하고,",
+          "start": 0.08,
+          "end": 2.32,
+          "emphasis": [2]
+        },
+        {
+          "id": "s06n2",
+          "text": "센서 신호와 충돌까지 처리하죠.",
+          "start": 2.43,
+          "end": 4.68
+        }
+      ],
+      "director_note": "이론 4: 실제 하드웨어 핀 제어 + 인터럽트(IRQ) 즉시 처리 + 다중 앱 동시 접근 충돌 방지."
+    },
+    {
+      "id": "s07",
+      "phase": "rehook",
+      "start": 35.0,
+      "end": 40.0,
+      "eyebrow": "EP02 · IPC / NETWORK",
+      "headline": { "text": "내부 통신과 소켓", "accent": ["소켓"] },
+      "component": {
+        "type": "versus_card",
+        "left": { "title": "내부 통신", "tag": "IPC", "icon": "swap" },
+        "right": { "title": "외부 통신", "tag": "TCP/SOCKET", "icon": "flow" },
+        "rows": [
+          { "label": "방식", "left": "파이프", "right": "소켓 스택", "accent": "none", "at": { "line": 0, "word": 2 } },
+          { "label": "대상", "left": "앱 간 전달", "right": "외부 서버", "accent": "right", "at": { "line": 1, "word": 2 } }
+        ]
+      },
+      "chips": [
+        { "text": "IPC", "tone": "default", "at": { "line": 0, "word": 2 } },
+        { "text": "TCP/IP", "tone": "default", "at": { "line": 1, "word": 1 } },
+        { "text": "socket", "tone": "accent", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        {
+          "id": "s07n1",
+          "text": "내부 통신은 파이프를 써요.",
+          "start": 0.08,
+          "end": 2.38
+        },
+        {
+          "id": "s07n2",
+          "text": "외부 서버는 소켓으로 전송해요.",
+          "start": 2.49,
+          "end": 4.72,
+          "emphasis": [2]
+        }
+      ],
+      "director_note": "이론 5: 프로세스 간 내부 데이터 전달(IPC)과 외부 서버 패킷 전송(TCP/IP 소켓 스택) 역할 분리."
+    },
+    {
+      "id": "s08",
+      "phase": "conclusion",
+      "start": 40.0,
+      "end": 45.0,
+      "eyebrow": "EP02 · LIFECYCLE",
+      "headline": { "text": "자원 할당과 회수", "accent": ["회수"] },
+      "component": {
+        "type": "flow_card",
+        "orientation": "vertical",
+        "steps": [
+          { "label": "자원 할당", "sub": "ALLOC", "icon": "app", "at": { "line": 0, "word": 0 } },
+          { "label": "앱 종료", "sub": "EXIT", "icon": "x", "at": { "line": 0, "word": 3 } },
+          { "label": "일괄 회수", "sub": "CLEANUP", "icon": "kernel", "at": { "line": 1, "word": 2 } }
+        ]
+      },
+      "chips": [
+        { "text": "task", "tone": "default", "at": { "line": 0, "word": 0 } },
+        { "text": "sock/FD", "tone": "default", "at": { "line": 1, "word": 1 } },
+        { "text": "자동 회수", "tone": "accent", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        {
+          "id": "s08n1",
+          "text": "통신 앱이 갑자기 죽더라도,",
+          "start": 0.08,
+          "end": 2.25
+        },
+        {
+          "id": "s08n2",
+          "text": "커널이 메모리·소켓을 회수해요.",
+          "start": 2.36,
+          "end": 4.68,
+          "emphasis": [2]
+        }
+      ],
+      "director_note": "이론 6: 프로세스 생명주기 추적 및 비정상 종료 시 열린 메모리·FD·소켓 일괄 회수(누수 방지)."
+    },
+    {
+      "id": "s09",
+      "phase": "summary",
+      "start": 45.0,
+      "end": 50.0,
+      "eyebrow": "EP02 · SUMMARY",
+      "headline": { "text": "커널의 핵심 역할", "accent": [] },
+      "component": {
+        "type": "summary_card",
+        "line": { "text": "커널 = 자원 총괄", "accent": ["자원 총괄"], "at": { "line": 0, "word": 0 } },
+        "pairs": [
+          { "left": "CPU·메모리", "right": "배분·보호", "accent": false, "at": { "line": 0, "word": 1 } },
+          { "left": "장치·통신", "right": "제어·회수", "accent": true, "at": { "line": 1, "word": 0 } }
+        ],
+        "comment": { "badge": "KERNEL", "text": "앱과 하드웨어의 총괄자", "icon": "kernel", "pulse": true, "at": { "line": 1, "word": 2 } }
+      },
+      "chips": [
+        { "text": "스케줄러", "tone": "default", "at": { "line": 0, "word": 0 } },
+        { "text": "메모리·VFS", "tone": "default", "at": { "line": 0, "word": 2 } },
+        { "text": "자원 총괄", "tone": "accent", "at": { "line": 1, "word": 2 } }
+      ],
+      "narration": [
+        {
+          "id": "s09n1",
+          "text": "CPU·메모리 배분과 보호부터,",
+          "tts": "씨피유·메모리 배분과 보호부터,",
+          "start": 0.08,
+          "end": 2.25
+        },
+        {
+          "id": "s09n2",
+          "text": "장치·통신까지 커널이 총괄해요.",
+          "start": 2.36,
+          "end": 4.45,
+          "emphasis": [1]
+        }
+      ],
+      "director_note": "커널의 핵심 역할(CPU 배분·메모리 보호·장치 제어·통신/자원 회수)을 한눈에 정리하며 마무리."
+    }
+  ]
+}

@@ -102,16 +102,16 @@ body.mode-render #stage-wrap{transform:none!important;}
   overflow:visible;
 }
 .cap-box{
-  position:absolute;left:0;top:0;width:0;height:84px;border-radius:18px;
+  position:absolute;left:0;top:0;width:0;height:82px;border-radius:18px;
   background:var(--accent);z-index:1;opacity:0;
   transform-origin:center center;
   will-change:transform,opacity,width;
 }
 .cap-line{
   position:absolute;inset:0;z-index:2;padding:0 18px;
-  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
-  column-gap:26px;row-gap:2px;
-  font-family:var(--font-ko);font-size:68px;line-height:1.38;font-weight:700;letter-spacing:-.03em;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;
+  column-gap:32px;row-gap:8px;
+  font-family:var(--font-ko);font-size:68px;line-height:1.32;font-weight:700;letter-spacing:-.03em;
   text-align:center;opacity:0;
   will-change:transform,opacity;
 }
@@ -516,6 +516,99 @@ svg.ico{
 .sum-comment .cmt-txt{
   font-family:var(--font-ko);font-size:50px;line-height:1.2;font-weight:700;
   letter-spacing:-.03em;color:var(--text);white-space:nowrap;
+}
+
+/* =========================================================
+   §5.6 robot_demo (940 x 850) - 60fps Autonomous Robot Hook
+   ========================================================= */
+.comp-robot_demo{position:relative;width:100%;height:100%;}
+.rd-pills{
+  position:absolute;left:40px;top:38px;width:860px;height:104px;
+  display:flex;gap:20px;align-items:stretch;
+}
+.rd-pill{
+  flex:1;border-radius:22px;padding:14px 18px;
+  background:var(--pane-3);border:2px solid var(--line-2);
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+  transform-origin:center center;will-change:transform,opacity;
+}
+.rd-pill-top{display:flex;align-items:center;gap:10px;}
+.rd-pill-dot{width:12px;height:12px;border-radius:50%;background:var(--faint);flex:0 0 auto;}
+.rd-pill-lbl{
+  font-family:var(--font-ko);font-size:32px;line-height:1.2;font-weight:800;
+  letter-spacing:-.03em;color:var(--muted);white-space:nowrap;
+}
+.rd-pill-sub{
+  font-family:var(--font-mono);font-size:21px;line-height:1.2;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding-left:22px;white-space:nowrap;
+}
+.rd-viewport{
+  position:absolute;left:40px;top:164px;width:860px;height:524px;
+  border-radius:28px;background:var(--pane-3);border:2px solid var(--line-2);
+  overflow:hidden;box-shadow:inset 0 0 60px #00000066;
+}
+.rd-svg{display:block;width:860px;height:524px;}
+.rd-banner-slot{
+  position:absolute;left:40px;right:40px;top:712px;height:98px;
+  display:flex;align-items:center;justify-content:center;
+}
+.rd-banner{
+  height:92px;padding:0 36px;border-radius:46px;
+  background:var(--pane-3);border:2px solid var(--line-2);
+  display:inline-flex;align-items:center;justify-content:center;gap:20px;
+  transform-origin:center center;will-change:transform,opacity;
+}
+.rd-banner-badge{
+  height:46px;padding:0 18px;border-radius:23px;
+  background:var(--pane-2);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:24px;line-height:1;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+}
+.rd-banner-txt{
+  font-family:var(--font-ko);font-size:40px;line-height:1.2;font-weight:800;
+  letter-spacing:-.03em;color:var(--muted);white-space:nowrap;
+}
+
+/* Photo-Hero Studio Mode for robot_demo */
+.rd-photo-stage{
+  position:relative;width:100%;height:100%;overflow:hidden;background:#0c0f12;
+}
+.rd-photo-wrap{
+  position:absolute;inset:0;transform-origin:50% 68%;will-change:transform;
+  display:flex;align-items:center;justify-content:center;background:#0e1114;
+}
+.rd-photo-img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;
+}
+.rd-video-canvas{
+  width:805px;height:850px;display:block;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+.rd-photo-vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(180deg, rgba(14,17,20,.68) 0%, rgba(14,17,20,0) 24%, rgba(14,17,20,0) 72%, rgba(14,17,20,.88) 100%),
+    radial-gradient(ellipse at 50% 54%, transparent 48%, rgba(10,12,14,.55) 100%);
+}
+.rd-hud-svg{
+  position:absolute;inset:0;width:940px;height:850px;z-index:3;pointer-events:none;
+}
+.rd-hud-pills{
+  position:absolute;left:36px;top:34px;width:868px;height:96px;z-index:4;
+  display:flex;gap:18px;align-items:stretch;
+}
+.rd-hud-pill{
+  flex:1;border-radius:20px;padding:12px 16px;
+  background:rgba(17,21,24,.76);backdrop-filter:blur(10px);
+  border:2px solid var(--line-2);
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  transform-origin:center center;will-change:transform,opacity;
+}
+.rd-photo-banner-slot{
+  position:absolute;left:36px;right:36px;top:726px;height:92px;z-index:5;
+  display:flex;align-items:center;justify-content:center;
 }
 
 /* Preview-only error badge & overflow outline */
@@ -1475,6 +1568,589 @@ body.mode-preview .preview-hud{display:flex;}
     return { el: root, animations, seekers };
   };
 
+  /* --- §5.6 robot_demo (940 x 850) - 60fps Deterministic Autonomous Robot --- */
+  renderers.robot_demo = function renderRobotDemo(comp, ctx) {
+    const root = el("div", "comp-robot_demo");
+    const animations = [];
+    const seekers = [];
+
+    const motorAt  = ctx.resolveCue(comp.motor_at  !== undefined ? comp.motor_at  : 0.20, 0.08);
+    const sensorAt = ctx.resolveCue(comp.sensor_at !== undefined ? comp.sensor_at : 1.60, 0.08);
+    const aiAt     = ctx.resolveCue(comp.ai_at     !== undefined ? comp.ai_at     : 2.60, 0.08);
+    const howAt    = ctx.resolveCue(comp.how_at    !== undefined ? comp.how_at    : 4.00, 0.08);
+
+    const pillsData = comp.tasks || [
+      { key: "motor",  label: "모터 제어", sub: "MOTOR · PWM" },
+      { key: "sensor", label: "센서 수집", sub: "SENSOR · I2C" },
+      { key: "ai",     label: "AI 추론",   sub: "AI · VISION" }
+    ];
+
+    /* Photorealistic Studio Robot Hero Mode (supports live video frame sequence OR static image) */
+    if (comp.video_frames || comp.image) {
+      const stage = el("div", "rd-photo-stage");
+      const photoWrap = el("div", "rd-photo-wrap");
+      let vidCanvas = null, vidCtx = null, preloadedFrames = null, videoFps = 24;
+
+      if (comp.video_frames) {
+        const vf = comp.video_frames;
+        const count = Number(vf.count || 228);
+        videoFps = Number(vf.fps || 24);
+        const dir = String(vf.dir || "assets/robot/drive_frames").replace(/\/+$/, "");
+        const pad = Number(vf.pad || 4);
+        const ext = String(vf.ext || "jpg");
+
+        vidCanvas = document.createElement("canvas");
+        vidCanvas.className = "rd-video-canvas";
+        vidCanvas.width = 805;
+        vidCanvas.height = 850;
+        vidCtx = vidCanvas.getContext("2d");
+        photoWrap.appendChild(vidCanvas);
+
+        preloadedFrames = new Array(count);
+        for (let fi = 0; fi < count; fi++) {
+          const im = new Image();
+          im.src = `${dir}/f_${String(fi + 1).padStart(pad, "0")}.${ext}`;
+          preloadedFrames[fi] = im;
+        }
+        window.__EXTRA_PRELOADS__ = (window.__EXTRA_PRELOADS__ || []).concat(preloadedFrames);
+      } else {
+        const img = document.createElement("img");
+        img.className = "rd-photo-img";
+        img.src = comp.image;
+        img.alt = "Autonomous Robot";
+        photoWrap.appendChild(img);
+      }
+      stage.appendChild(photoWrap);
+      stage.appendChild(el("div", "rd-photo-vignette"));
+
+      const svgEl = (tag, attrs = {}) => {
+        const n = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+        return n;
+      };
+
+      const hudSvg = svgEl("svg", { class: "rd-hud-svg", viewBox: "0 0 940 850" });
+
+      // 1. 360-deg LiDAR Sensor Radar Ellipses radiating from the real top RPLIDAR
+      const lidarX = comp.orb_xy ? comp.orb_xy[0] : 508;
+      const lidarY = comp.orb_xy ? comp.orb_xy[1] : 196;
+      const sensorG = svgEl("g", { opacity: "0" });
+      const sensorRings = [0, 1, 2].map(() => {
+        const elp = svgEl("ellipse", {
+          cx: lidarX, cy: lidarY, rx: 52, ry: 18,
+          fill: "none", stroke: "#77e1bd", "stroke-width": "3.2"
+        });
+        sensorG.appendChild(elp);
+        return elp;
+      });
+      hudSvg.appendChild(sensorG);
+
+      // 2. AI Vision HUD Reticle locked onto the real front RealSense stereo depth camera
+      const aiG = svgEl("g", { opacity: "0" });
+      const vx = 236, vy = 398, vw = 198, vh = 84;
+      const vBrackets = [
+        `M${vx},${vy + 20} V${vy} H${vx + 20}`,
+        `M${vx + vw - 20},${vy} H${vx + vw} V${vy + 20}`,
+        `M${vx},${vy + vh - 20} V${vy + vh} H${vx + 20}`,
+        `M${vx + vw - 20},${vy + vh} H${vx + vw} V${vy + vh - 20}`
+      ];
+      vBrackets.forEach((d) => aiG.appendChild(svgEl("path", {
+        d, fill: "none", stroke: "#77e1bd", "stroke-width": "3.6", "stroke-linecap": "round", "stroke-linejoin": "round"
+      })));
+      const aiScan = svgEl("line", {
+        x1: vx + 10, y1: vy + 22, x2: vx + vw - 10, y2: vy + 22,
+        stroke: "#9debd2", "stroke-width": "2", opacity: "0.75"
+      });
+      aiG.appendChild(aiScan);
+      aiG.appendChild(svgEl("rect", { x: vx, y: vy - 30, width: 146, height: 24, rx: 7, fill: "#77e1bd" }));
+      const aiLbl = svgEl("text", {
+        x: vx + 73, y: vy - 13, "text-anchor": "middle", fill: "#0b2820",
+        "font-family": "JetBrains Mono, monospace", "font-size": "14", "font-weight": "700", "letter-spacing": "0.5"
+      });
+      aiLbl.textContent = "AI VISION · ON";
+      aiG.appendChild(aiLbl);
+      hudSvg.appendChild(aiG);
+
+      // 3. Motor Drive Pulse Arcs hugging the rugged rubber drive wheels
+      const motorG = svgEl("g", { opacity: "0" });
+      const rWheelArc = svgEl("path", {
+        d: "M536,590 A82,82 0 0,1 694,586",
+        fill: "none", stroke: "#77e1bd", "stroke-width": "4.2", "stroke-linecap": "round", "stroke-dasharray": "12 8"
+      });
+      const lWheelArc = svgEl("path", {
+        d: "M126,574 A76,76 0 0,1 224,504",
+        fill: "none", stroke: "#77e1bd", "stroke-width": "3.8", "stroke-linecap": "round", "stroke-dasharray": "11 8"
+      });
+      motorG.appendChild(rWheelArc);
+      motorG.appendChild(lWheelArc);
+      hudSvg.appendChild(motorG);
+
+      stage.appendChild(hudSvg);
+
+      // Top 3 translucent dark-glass HUD pills
+      const pillsBar = el("div", "rd-hud-pills");
+      const pillEls = pillsData.map((pd) => {
+        const box = el("div", "rd-hud-pill");
+        const top = el("div", "rd-pill-top");
+        const dot = el("span", "rd-pill-dot");
+        const lbl = el("span", "rd-pill-lbl", pd.label);
+        top.appendChild(dot);
+        top.appendChild(lbl);
+        const sub = el("div", "rd-pill-sub", pd.sub);
+        box.appendChild(top);
+        box.appendChild(sub);
+        pillsBar.appendChild(box);
+        return { box, dot, lbl, sub };
+      });
+      stage.appendChild(pillsBar);
+
+      // Bottom HOW? banner
+      const bannerSlot = el("div", "rd-photo-banner-slot");
+      const banner = el("div", "rd-banner");
+      const bBadge = el("span", "rd-banner-badge", comp.badge_text || "HOW?");
+      const bTxt   = el("span", "rd-banner-txt", comp.banner_text || "한 보드에서 동시 처리");
+      banner.appendChild(bBadge);
+      banner.appendChild(bTxt);
+      bannerSlot.appendChild(banner);
+      stage.appendChild(bannerSlot);
+      ctx.autoFit(bTxt, 620, 28);
+
+      root.appendChild(stage);
+
+      seekers.push((lt) => {
+        const pMotor  = easeOutCubic((lt - motorAt) / 0.30);
+        const pSensor = easeOutCubic((lt - sensorAt) / 0.30);
+        const pAi     = easeOutCubic((lt - aiAt) / 0.30);
+        const pHow    = easeOutCubic((lt - howAt) / 0.35);
+
+        // Draw exact deterministic video frame onto canvas when video_frames mode is active
+        if (vidCtx && preloadedFrames && preloadedFrames.length) {
+          const fIdx = clamp(Math.floor(Math.max(0, lt) * videoFps), 0, preloadedFrames.length - 1);
+          const frameImg = preloadedFrames[fIdx];
+          if (frameImg && frameImg.complete && frameImg.naturalWidth > 0) {
+            vidCtx.drawImage(frameImg, 0, 0, vidCanvas.width, vidCanvas.height);
+          }
+          photoWrap.style.transform = "none";
+          hudSvg.style.transform = "none";
+        } else {
+          // Smooth living camera push-in & subtle AMR chassis motion (static photo fallback)
+          const zoom = 1.02 + Math.min(lt, 6.5) * 0.007;
+          const swayAmp = lerp(0.25, 0.55, pMotor);
+          const tilt = Math.sin(lt * 2.4) * swayAmp;
+          const tx = Math.sin(lt * 1.8) * (2.5 + 3.0 * pMotor);
+          const ty = Math.sin(lt * 5.2) * (0.8 + 1.2 * pMotor);
+          photoWrap.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${tilt.toFixed(3)}deg) scale(${zoom.toFixed(4)})`;
+          hudSvg.style.transform = `translate3d(${(tx * 0.9).toFixed(2)}px, ${(ty * 0.9).toFixed(2)}px, 0) rotate(${(tilt * 0.9).toFixed(3)}deg) scale(${zoom.toFixed(4)})`;
+          hudSvg.style.transformOrigin = "50% 68%";
+        }
+
+        // Top 3 pills
+        [pMotor, pSensor, pAi].forEach((p, idx) => {
+          const pe = pillEls[idx];
+          pe.box.style.background  = p > 0.05 ? `rgba(28,52,46,${lerp(0.76, 0.88, p).toFixed(3)})` : "rgba(17,21,24,0.72)";
+          pe.box.style.borderColor = lerpHex("#343b40", "#62d4ad", p);
+          pe.box.style.opacity     = lerp(0.62, 1.0, p).toFixed(3);
+          pe.box.style.transform   = `scale(${lerp(0.97, 1.02, p).toFixed(4)})`;
+          pe.dot.style.background  = lerpHex("#616a72", "#77e1bd", p);
+          pe.lbl.style.color       = lerpHex("#a9b1b9", "#77e1bd", p);
+          pe.sub.style.color       = lerpHex("#919aa4", "#d5dfe1", p);
+          pe.box.style.boxShadow   = p > 0.05 ? `0 0 24px rgba(87,217,169,${(0.22 * p).toFixed(3)})` : "none";
+        });
+
+        // Motor pulse arcs
+        motorG.setAttribute("opacity", (pMotor * (0.72 + 0.28 * Math.sin(lt * 9))).toFixed(3));
+        const dashOff = -(lt * 75) % 48;
+        rWheelArc.setAttribute("stroke-dashoffset", dashOff.toFixed(1));
+        lWheelArc.setAttribute("stroke-dashoffset", dashOff.toFixed(1));
+
+        // 360-deg LiDAR sensor radar ellipses expanding horizontally
+        sensorG.setAttribute("opacity", pSensor.toFixed(3));
+        if (pSensor > 0.01) {
+          sensorRings.forEach((elp, k) => {
+            const prog = ((lt * 0.85) + k / 3) % 1;
+            const rx = 56 + prog * 190;
+            const ry = 18 + prog * 68;
+            elp.setAttribute("rx", rx.toFixed(1));
+            elp.setAttribute("ry", ry.toFixed(1));
+            elp.setAttribute("opacity", (Math.sin(prog * Math.PI) * 0.88).toFixed(3));
+          });
+        }
+
+        // AI visor HUD reticle + scanline
+        aiG.setAttribute("opacity", pAi.toFixed(3));
+        const scanY = vy + 18 + ((Math.sin(lt * 5.0) + 1) * 0.5) * (vh - 36);
+        aiScan.setAttribute("y1", scanY.toFixed(1));
+        aiScan.setAttribute("y2", scanY.toFixed(1));
+
+        // Bottom HOW? banner
+        banner.style.background  = pHow > 0.05 ? `rgba(28,52,46,${lerp(0.82, 0.94, pHow).toFixed(3)})` : "rgba(17,21,24,0.82)";
+        banner.style.borderColor = lerpHex("#343b40", "#77e1bd", pHow);
+        banner.style.borderWidth = pHow > 0.5 ? "3px" : "2px";
+        bBadge.style.background  = lerpHex("#202529", "#77e1bd", pHow);
+        bBadge.style.color       = lerpHex("#a9b1b9", "#0b2820", pHow);
+        bTxt.style.color         = lerpHex("#a9b1b9", "#f0f2f3", pHow);
+        const pulse = pHow >= 0.99 ? 1 + 0.025 * Math.sin((lt - howAt) * 6) : lerp(0.95, 1.0, pHow);
+        banner.style.transform   = `scale(${pulse.toFixed(4)})`;
+        banner.style.boxShadow   = pHow > 0.05
+          ? `0 0 0 ${(6 * pHow).toFixed(1)}px rgba(119,225,189,${(0.16 * pHow).toFixed(3)}), 0 20px 64px rgba(87,217,169,${(0.28 * pHow).toFixed(3)})`
+          : "none";
+      });
+
+      return { el: root, animations, seekers };
+    }
+    const pillAts = [motorAt, sensorAt, aiAt];
+
+    const pillsBar = el("div", "rd-pills");
+    const pillEls = pillsData.map((pd) => {
+      const box = el("div", "rd-pill");
+      const top = el("div", "rd-pill-top");
+      const dot = el("span", "rd-pill-dot");
+      const lbl = el("span", "rd-pill-lbl", pd.label);
+      top.appendChild(dot);
+      top.appendChild(lbl);
+      const sub = el("div", "rd-pill-sub", pd.sub);
+      box.appendChild(top);
+      box.appendChild(sub);
+      pillsBar.appendChild(box);
+      return { box, dot, lbl, sub };
+    });
+    root.appendChild(pillsBar);
+
+    const vp = el("div", "rd-viewport");
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "rd-svg");
+    svg.setAttribute("viewBox", "0 0 860 524");
+
+    const svgEl = (tag, attrs = {}) => {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      return n;
+    };
+
+    const defs = svgEl("defs");
+    // Chassis gradient
+    const gChassis = svgEl("linearGradient", { id: "rd-chassis", x1: "0", y1: "0", x2: "0.3", y2: "1" });
+    gChassis.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#34414a" }));
+    gChassis.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#1b2228" }));
+    defs.appendChild(gChassis);
+
+    // Vision cone gradient
+    const gCone = svgEl("linearGradient", { id: "rd-cone", x1: "0", y1: "0.5", x2: "1", y2: "0.5" });
+    gCone.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#77e1bd", "stop-opacity": "0.34" }));
+    gCone.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#77e1bd", "stop-opacity": "0.02" }));
+    defs.appendChild(gCone);
+
+    // Floor ambient glow
+    const gGlow = svgEl("radialGradient", { id: "rd-floor-glow", cx: "50%", cy: "50%", r: "50%" });
+    gGlow.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#57d9a9", "stop-opacity": "0.24" }));
+    gGlow.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#57d9a9", "stop-opacity": "0" }));
+    defs.appendChild(gGlow);
+    svg.appendChild(defs);
+
+    // Subtle schematic grid
+    const gridG = svgEl("g", { stroke: "#1c2329", "stroke-width": "1" });
+    for (let gx = 40; gx < 860; gx += 60) gridG.appendChild(svgEl("line", { x1: gx, y1: 0, x2: gx, y2: 524 }));
+    for (let gy = 40; gy < 524; gy += 60) gridG.appendChild(svgEl("line", { x1: 0, y1: gy, x2: 860, y2: gy }));
+    svg.appendChild(gridG);
+
+    // Floor glow ellipse under robot
+    const floorGlow = svgEl("ellipse", { cx: 295, cy: 416, rx: 210, ry: 34, fill: "url(#rd-floor-glow)" });
+    svg.appendChild(floorGlow);
+
+    // Ground horizon + scrolling track dashes
+    svg.appendChild(svgEl("line", { x1: 0, y1: 416, x2: 860, y2: 416, stroke: "#3a444c", "stroke-width": "3" }));
+    const trackG = svgEl("g", { stroke: "#4c5964", "stroke-width": "3", "stroke-linecap": "round" });
+    const trackTicks = [];
+    for (let ti = 0; ti < 14; ti++) {
+      const ln = svgEl("line", { x1: ti * 72, y1: 434, x2: ti * 72 + 28, y2: 434 });
+      trackG.appendChild(ln);
+      trackTicks.push(ln);
+    }
+    svg.appendChild(trackG);
+
+    // Road distance labels
+    const speedTxt = svgEl("text", {
+      x: 34, y: 484, fill: "#6e7a84",
+      "font-family": "JetBrains Mono, monospace", "font-size": "20", "font-weight": "600", "letter-spacing": "1.5"
+    });
+    speedTxt.textContent = "VELOCITY 1.4 m/s · PWM ACTIVE";
+    svg.appendChild(speedTxt);
+
+    // Front Camera Vision Cone (behind robot head, points to obstacle)
+    const coneG = svgEl("g", { opacity: "0" });
+    const conePoly = svgEl("polygon", {
+      points: "448,250 710,164 710,412",
+      fill: "url(#rd-cone)"
+    });
+    const coneRay = svgEl("line", {
+      x1: 448, y1: 250, x2: 710, y2: 290,
+      stroke: "#77e1bd", "stroke-width": "2.5", "stroke-dasharray": "8 8", opacity: "0.75"
+    });
+    coneG.appendChild(conePoly);
+    coneG.appendChild(coneRay);
+    svg.appendChild(coneG);
+
+    // LiDAR / Ultrasonic Expanding Sensor Waves (top turret)
+    const wavesG = svgEl("g", { opacity: "0" });
+    const waveArcs = [0, 1, 2].map(() => {
+      const arc = svgEl("path", {
+        d: "", fill: "none", stroke: "#77e1bd", "stroke-width": "3.5", "stroke-linecap": "round"
+      });
+      wavesG.appendChild(arc);
+      return arc;
+    });
+    svg.appendChild(wavesG);
+
+    // Approaching Obstacle + AI Bounding Box
+    const obsG = svgEl("g");
+    const obsRect = svgEl("rect", {
+      x: 660, y: 274, width: 108, height: 140, rx: 14,
+      fill: "#20272d", stroke: "#525f6a", "stroke-width": "3"
+    });
+    obsG.appendChild(obsRect);
+    // Hazard stripes inside obstacle
+    const stripeG = svgEl("g", { stroke: "#36414a", "stroke-width": "4", "stroke-linecap": "round" });
+    stripeG.appendChild(svgEl("line", { x1: 682, y1: 312, x2: 746, y2: 312 }));
+    stripeG.appendChild(svgEl("line", { x1: 682, y1: 334, x2: 730, y2: 334 }));
+    stripeG.appendChild(svgEl("line", { x1: 682, y1: 356, x2: 746, y2: 356 }));
+    obsG.appendChild(stripeG);
+
+    // AI Bounding Box overlay around obstacle
+    const aiBoxG = svgEl("g", { opacity: "0" });
+    aiBoxG.appendChild(svgEl("rect", {
+      x: 644, y: 258, width: 140, height: 158, rx: 12,
+      fill: "rgba(119,225,189,0.07)", stroke: "#77e1bd", "stroke-width": "2", "stroke-dasharray": "8 6"
+    }));
+    // 4 crisp corner brackets
+    const brackets = [
+      "M644,284 V258 H670",
+      "M758,258 H784 V284",
+      "M644,390 V416 H670",
+      "M758,416 H784 V390"
+    ];
+    brackets.forEach((d) => aiBoxG.appendChild(svgEl("path", {
+      d, fill: "none", stroke: "#77e1bd", "stroke-width": "5", "stroke-linecap": "round", "stroke-linejoin": "round"
+    })));
+    const aiScanLine = svgEl("line", {
+      x1: 650, y1: 280, x2: 778, y2: 280,
+      stroke: "#9debd2", "stroke-width": "2.5", opacity: "0.85"
+    });
+    aiBoxG.appendChild(aiScanLine);
+    // Tag pill: OBSTACLE 98%
+    aiBoxG.appendChild(svgEl("rect", { x: 632, y: 214, width: 164, height: 34, rx: 10, fill: "#77e1bd" }));
+    const aiTag = svgEl("text", {
+      x: 714, y: 237, "text-anchor": "middle", fill: "#0b2820",
+      "font-family": "JetBrains Mono, monospace", "font-size": "18", "font-weight": "700", "letter-spacing": "0.5"
+    });
+    aiTag.textContent = "OBSTACLE 98%";
+    aiBoxG.appendChild(aiTag);
+    obsG.appendChild(aiBoxG);
+    svg.appendChild(obsG);
+
+    // Autonomous Mobile Robot Assembly (chassis + turret + camera + wheels)
+    const robotG = svgEl("g");
+
+    // LiDAR mast + rotating turret
+    robotG.appendChild(svgEl("rect", { x: 266, y: 194, width: 28, height: 30, rx: 4, fill: "#28323a", stroke: "#5a6874", "stroke-width": "2.5" }));
+    const turret = svgEl("rect", { x: 244, y: 158, width: 72, height: 38, rx: 12, fill: "#263139", stroke: "#6d7c88", "stroke-width": "3" });
+    robotG.appendChild(turret);
+    const turretBand = svgEl("rect", { x: 254, y: 171, width: 52, height: 11, rx: 5, fill: "#616a72" });
+    robotG.appendChild(turretBand);
+
+    // Main AMR Chassis (sloped front industrial body)
+    robotG.appendChild(svgEl("path", {
+      d: "M126,244 Q126,220 152,220 H386 Q414,220 434,244 L456,280 Q464,296 464,316 V348 Q464,364 446,364 H140 Q126,364 126,348 Z",
+      fill: "url(#rd-chassis)", stroke: "#6c7b87", "stroke-width": "3.5"
+    }));
+    // Side accent light strip
+    const chassisStrip = svgEl("line", {
+      x1: 154, y1: 332, x2: 432, y2: 332,
+      stroke: "#4c5964", "stroke-width": "4", "stroke-linecap": "round"
+    });
+    robotG.appendChild(chassisStrip);
+
+    // Front stereo camera pod
+    robotG.appendChild(svgEl("rect", { x: 422, y: 234, width: 32, height: 32, rx: 8, fill: "#182026", stroke: "#6c7b87", "stroke-width": "2.5" }));
+    const camLens = svgEl("circle", { cx: 444, cy: 250, r: 8, fill: "#616a72" });
+    robotG.appendChild(camLens);
+
+    // Onboard Linux SoC Board Window (center of chassis)
+    const socBox = svgEl("rect", {
+      x: 222, y: 246, width: 146, height: 70, rx: 14,
+      fill: "#11161a", stroke: "#4c5964", "stroke-width": "2.5"
+    });
+    robotG.appendChild(socBox);
+    const socTxt = svgEl("text", {
+      x: 295, y: 281, "text-anchor": "middle", fill: "#c2c9ce",
+      "font-family": "JetBrains Mono, monospace", "font-size": "24", "font-weight": "700", "letter-spacing": "2"
+    });
+    socTxt.textContent = "LINUX";
+    robotG.appendChild(socTxt);
+    const socSub = svgEl("text", {
+      x: 295, y: 303, "text-anchor": "middle", fill: "#7a8690",
+      "font-family": "JetBrains Mono, monospace", "font-size": "14", "font-weight": "600", "letter-spacing": "1"
+    });
+    socSub.textContent = "SINGLE BOARD";
+    robotG.appendChild(socSub);
+
+    // Signal traces converging to SoC (Motor, Sensor, AI)
+    const traceSensor = svgEl("line", { x1: 280, y1: 196, x2: 280, y2: 246, stroke: "#4c5964", "stroke-width": "3", "stroke-dasharray": "6 6" });
+    const traceAi     = svgEl("line", { x1: 368, y1: 264, x2: 422, y2: 252, stroke: "#4c5964", "stroke-width": "3", "stroke-dasharray": "6 6" });
+    const traceMotorL = svgEl("line", { x1: 250, y1: 316, x2: 214, y2: 350, stroke: "#4c5964", "stroke-width": "3", "stroke-dasharray": "6 6" });
+    const traceMotorR = svgEl("line", { x1: 340, y1: 316, x2: 376, y2: 350, stroke: "#4c5964", "stroke-width": "3", "stroke-dasharray": "6 6" });
+    robotG.appendChild(traceSensor);
+    robotG.appendChild(traceAi);
+    robotG.appendChild(traceMotorL);
+    robotG.appendChild(traceMotorR);
+
+    // Two spoked rotating wheels
+    const makeWheel = (cx, cy) => {
+      const wg = svgEl("g");
+      wg.appendChild(svgEl("circle", { cx, cy, r: 48, fill: "#13181c", stroke: "#5c6a75", "stroke-width": "5" }));
+      const rim = svgEl("circle", { cx, cy, r: 34, fill: "#20272d", stroke: "#46525c", "stroke-width": "2.5" });
+      wg.appendChild(rim);
+      const spokes = svgEl("g");
+      for (let a = 0; a < 6; a++) {
+        const rad = (a * 60 * Math.PI) / 180;
+        spokes.appendChild(svgEl("line", {
+          x1: cx, y1: cy,
+          x2: (cx + Math.cos(rad) * 32).toFixed(1),
+          y2: (cy + Math.sin(rad) * 32).toFixed(1),
+          stroke: "#7c8a96", "stroke-width": "4", "stroke-linecap": "round"
+        }));
+      }
+      wg.appendChild(spokes);
+      const hub = svgEl("circle", { cx, cy, r: 12, fill: "#303a42", stroke: "#77e1bd", "stroke-width": "3" });
+      wg.appendChild(hub);
+      return { wg, spokes, hub, rim, cx, cy };
+    };
+    const wLeft  = makeWheel(204, 368);
+    const wRight = makeWheel(386, 368);
+    robotG.appendChild(wLeft.wg);
+    robotG.appendChild(wRight.wg);
+    svg.appendChild(robotG);
+
+    vp.appendChild(svg);
+    root.appendChild(vp);
+
+    // Bottom Convergence Banner (HOW? 한 보드에서 동시 처리)
+    const bannerSlot = el("div", "rd-banner-slot");
+    const banner = el("div", "rd-banner");
+    const bBadge = el("span", "rd-banner-badge", comp.badge_text || "HOW?");
+    const bTxt   = el("span", "rd-banner-txt", comp.banner_text || "한 보드에서 동시 처리");
+    banner.appendChild(bBadge);
+    banner.appendChild(bTxt);
+    bannerSlot.appendChild(banner);
+    root.appendChild(bannerSlot);
+    ctx.autoFit(bTxt, 620, 28);
+
+    // Deterministic 60fps seeker
+    seekers.push((lt) => {
+      const pMotor  = easeOutCubic((lt - motorAt) / 0.30);
+      const pSensor = easeOutCubic((lt - sensorAt) / 0.30);
+      const pAi     = easeOutCubic((lt - aiAt) / 0.30);
+      const pHow    = easeOutCubic((lt - howAt) / 0.35);
+
+      // 1. Subsystem status pills
+      [pMotor, pSensor, pAi].forEach((p, idx) => {
+        const pe = pillEls[idx];
+        pe.box.style.background  = lerpHex("#111518", "#1c342e", p);
+        pe.box.style.borderColor = lerpHex("#343b40", "#5aab91", p);
+        pe.box.style.opacity     = lerp(0.58, 1.0, p).toFixed(3);
+        pe.box.style.transform   = `scale(${lerp(0.97, 1.02, p).toFixed(4)})`;
+        pe.dot.style.background  = lerpHex("#616a72", "#77e1bd", p);
+        pe.lbl.style.color       = lerpHex("#a9b1b9", "#77e1bd", p);
+        pe.sub.style.color       = lerpHex("#919aa4", "#d5dfe1", p);
+        if (p > 0.05) {
+          pe.box.style.boxShadow = `0 0 24px rgba(87,217,169,${(0.18 * p).toFixed(3)})`;
+        } else {
+          pe.box.style.boxShadow = "none";
+        }
+      });
+
+      // 2. Continuous driving animation (faster once motor_at triggers)
+      const spinSpeed = lerp(110, 360, pMotor);
+      const angle = (lt * spinSpeed) % 360;
+      wLeft.spokes.setAttribute("transform", `rotate(${angle.toFixed(1)}, ${wLeft.cx}, ${wLeft.cy})`);
+      wRight.spokes.setAttribute("transform", `rotate(${angle.toFixed(1)}, ${wRight.cx}, ${wRight.cy})`);
+
+      const motorCol = lerpHex("#4c5964", "#77e1bd", pMotor);
+      wLeft.rim.setAttribute("stroke", motorCol);
+      wRight.rim.setAttribute("stroke", motorCol);
+      chassisStrip.setAttribute("stroke", motorCol);
+      traceMotorL.setAttribute("stroke", motorCol);
+      traceMotorR.setAttribute("stroke", motorCol);
+
+      // Robot gentle driving bob
+      const bobY = Math.sin(lt * 11) * (1.2 + 1.5 * pMotor);
+      robotG.setAttribute("transform", `translate(0, ${bobY.toFixed(2)})`);
+
+      // Scrolling ground ticks
+      const trackShift = (lt * lerp(90, 230, pMotor)) % 72;
+      trackTicks.forEach((ln, ti) => {
+        const x1 = ti * 72 - trackShift;
+        ln.setAttribute("x1", x1.toFixed(1));
+        ln.setAttribute("x2", (x1 + 28).toFixed(1));
+      });
+      speedTxt.setAttribute("fill", lerpHex("#6e7a84", "#77e1bd", pMotor));
+
+      // 3. Expanding LiDAR / Sensor waves
+      const sensorCol = lerpHex("#616a72", "#77e1bd", pSensor);
+      turretBand.setAttribute("fill", sensorCol);
+      traceSensor.setAttribute("stroke", lerpHex("#4c5964", "#77e1bd", pSensor));
+      wavesG.setAttribute("opacity", pSensor.toFixed(3));
+      if (pSensor > 0.01) {
+        const cx = 280, cy = 166;
+        waveArcs.forEach((arc, k) => {
+          const prog = ((lt * 0.95) + k / 3) % 1;
+          const r = 34 + prog * 118;
+          const a1 = -145 * Math.PI / 180;
+          const a2 = -35  * Math.PI / 180;
+          const x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+          const x2 = cx + Math.cos(a2) * r, y2 = cy + Math.sin(a2) * r;
+          arc.setAttribute("d", `M${x1.toFixed(1)},${y1.toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)}`);
+          arc.setAttribute("opacity", (Math.sin(prog * Math.PI) * 0.9).toFixed(3));
+        });
+      }
+
+      // 4. AI Camera vision cone + Obstacle bounding box + scanline
+      camLens.setAttribute("fill", lerpHex("#616a72", "#77e1bd", pAi));
+      traceAi.setAttribute("stroke", lerpHex("#4c5964", "#77e1bd", pAi));
+      coneG.setAttribute("opacity", (pAi * (0.85 + 0.15 * Math.sin(lt * 8))).toFixed(3));
+      aiBoxG.setAttribute("opacity", pAi.toFixed(3));
+      const scanY = 266 + ((Math.sin(lt * 5.2) + 1) * 0.5) * 140;
+      aiScanLine.setAttribute("y1", scanY.toFixed(1));
+      aiScanLine.setAttribute("y2", scanY.toFixed(1));
+      coneRay.setAttribute("y2", scanY.toFixed(1));
+
+      // Obstacle gentle relative approach sway
+      const obsDx = Math.sin(lt * 1.4) * 14;
+      obsG.setAttribute("transform", `translate(${obsDx.toFixed(1)}, 0)`);
+
+      // 5. Central Linux SoC board + bottom HOW? banner pulse
+      const socGlow = Math.max(pHow, (pMotor + pSensor + pAi) * 0.28);
+      socBox.setAttribute("stroke", lerpHex("#4c5964", "#77e1bd", socGlow));
+      socBox.setAttribute("fill", lerpHex("#11161a", "#19302a", socGlow));
+      socTxt.setAttribute("fill", lerpHex("#c2c9ce", "#77e1bd", socGlow));
+
+      banner.style.background  = lerpHex("#111518", "#1c342e", pHow);
+      banner.style.borderColor = lerpHex("#343b40", "#77e1bd", pHow);
+      banner.style.borderWidth = pHow > 0.5 ? "3px" : "2px";
+      bBadge.style.background  = lerpHex("#202529", "#77e1bd", pHow);
+      bBadge.style.color       = lerpHex("#a9b1b9", "#0b2820", pHow);
+      bTxt.style.color         = lerpHex("#a9b1b9", "#f0f2f3", pHow);
+      const pulse = pHow >= 0.99 ? 1 + 0.025 * Math.sin((lt - howAt) * 6) : lerp(0.95, 1.0, pHow);
+      banner.style.transform   = `scale(${pulse.toFixed(4)})`;
+      if (pHow > 0.05) {
+        banner.style.boxShadow = `0 0 0 ${(6 * pHow).toFixed(1)}px rgba(119,225,189,${(0.14 * pHow).toFixed(3)}), 0 20px 64px rgba(87,217,169,${(0.24 * pHow).toFixed(3)})`;
+      } else {
+        banner.style.boxShadow = "none";
+      }
+    });
+
+    return { el: root, animations, seekers };
+  };
+
   /* =========================================================
      §9 Validation Checklist (R1 ~ R14, v2.1 + v1.0 compat)
      ========================================================= */
@@ -2016,10 +2692,10 @@ body.mode-preview .preview-hud{display:flex;}
     const from = i > 0 ? a : b;
     return {
       idx: i,
-      x: lerp(from.x, b.x, e) - 16,
-      y: lerp(from.cy, b.cy, e) - 42,
-      w: lerp(from.w, b.w, e) + 32,
-      h: 84
+      x: lerp(from.x, b.x, e) - 12,
+      y: lerp(from.cy, b.cy, e) - 41 + 2,
+      w: lerp(from.w, b.w, e) + 24,
+      h: 82
     };
   }
 
@@ -2035,6 +2711,7 @@ body.mode-preview .preview-hud{display:flex;}
       if (t >= captionLines[k].absStart - 0.06) activeIdx = k;
     }
 
+    let activeLineOffsetY = 0;
     captionLines.forEach((line, k) => {
       if (k === activeIdx) {
         if (k === 0) {
@@ -2043,8 +2720,9 @@ body.mode-preview .preview-hud{display:flex;}
         } else {
           const enterStart = line.absStart - 0.06;
           const p = easeOutCubic((t - enterStart) / 0.16);
+          activeLineOffsetY = lerp(18, 0, p);
           line.el.style.opacity = p.toFixed(3);
-          line.el.style.transform = `translate3d(0, ${lerp(18, 0, p).toFixed(3)}px, 0)`;
+          line.el.style.transform = `translate3d(0, ${activeLineOffsetY.toFixed(3)}px, 0)`;
         }
       } else if (k === activeIdx - 1) {
         const nextEnter = captionLines[activeIdx].absStart - 0.06;
@@ -2087,7 +2765,7 @@ body.mode-preview .preview-hud{display:flex;}
     boxEl.style.width = `${boxGeom.w.toFixed(3)}px`;
     boxEl.style.height = `${boxGeom.h}px`;
     boxEl.style.opacity = boxOpacity.toFixed(3);
-    boxEl.style.transform = `translate3d(${boxGeom.x.toFixed(3)}px, ${boxGeom.y.toFixed(3)}px, 0) scale(${boxScale.toFixed(4)})`;
+    boxEl.style.transform = `translate3d(${boxGeom.x.toFixed(3)}px, ${(boxGeom.y + activeLineOffsetY).toFixed(3)}px, 0) scale(${boxScale.toFixed(4)})`;
 
     const boxVisible = boxOpacity > 0.35;
     const slideP = clamp((t - words[boxGeom.idx].absT0) / 0.110, 0, 1);
@@ -2203,6 +2881,10 @@ body.mode-preview .preview-hud{display:flex;}
     const sb = await loadStoryboard();
     await ensureFontsReady();
     buildStage(sb);
+    const allImgs = Array.from(document.images).concat(window.__EXTRA_PRELOADS__ || []);
+    await Promise.all(allImgs.map((img) =>
+      img.complete ? Promise.resolve() : new Promise((res) => { img.onload = res; img.onerror = res; })
+    ));
     await seek(Number.isFinite(initialT) ? initialT : 0);
   })();
 

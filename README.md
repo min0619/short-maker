@@ -1,6 +1,6 @@
 ﻿# Shorts Maker
 
-시청 유지율(Retention)에 특화된 IT·임베디드 숏폼(릴스/쇼츠) 자동 제작 파이프라인 (v2.1)
+시청 유지율(Retention)에 특화된 IT·임베디드 숏폼(릴스/쇼츠) 자동 제작 파이프라인 (v3.0 · 8-Bit Game & Mascot)
 
 ## 폴더 구조
 
@@ -10,7 +10,8 @@ short-maker/
 ├── episodes/         # 에피소드 스토리보드 JSON (epNN_storyboard.json)
 ├── output/           # 렌더링 완료 MP4 (epNN_shorts.mp4)
 ├── assets/fonts/     # 로컬 Pretendard / JetBrains Mono 폰트
-├── design_spec.md    # v2.1 마스터 디자인·유지율 규격서
+├── assets/mascot/    # 8비트 칩-로봇 마스코트 스프라이트 (chipbot.png)
+├── design_spec.md    # v3.0 마스터 디자인(8비트 게임·마스코트)·유지율 규격서
 ├── WORKFLOW.md       # Phase 1~3 대화형 제작 워크플로우
 ├── gen_audio.py      # edge-tts 음성 생성 및 WordBoundary 타이밍 재동기화
 ├── shorts_stage.html # 1080x1920 60fps 범용 렌더러
